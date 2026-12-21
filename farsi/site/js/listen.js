@@ -13,7 +13,7 @@ function lsItems(N, what){
   if(what !== "words") SENT.filter(x=>x.l<=N).forEach(x=>add({am:x.am,rom:x.rom,en:x.en,l:x.l,w:0,wam:x.wam}));   // spoken or written, as the Show switch says (register.js)
   return out;
 }
-const lsLetters = () => FID.filter(f=>clipFor(f.ch));
+const lsLetters = () => FID.filter(f=>clipFor(f.say));
 const lsQ = (q, x, key) => Object.assign(q, {listen:x.am, heardRom:x.rom||"", heardEn:x.en||"", srs:key||"l:"+(x.wam||x.am)});
 // 1. Hear it, pick the meaning
 function qListenMean(N, what, x0){
@@ -49,7 +49,7 @@ function qListenLetter(){
   const pool = lsLetters(); if(pool.length < 2) return null;
   const f = pick(pool);
   const wr = shuffle(FID.filter(x=>x!==f && x.group===f.group)).concat(shuffle(FID.filter(x=>x.group!==f.group))).map(x=>({l:x.ch, r:x.nameRom}));
-  return lsQ(mk("Listening · letters", f.ch, true, "Which letter did you hear?", {l:f.ch, r:f.nameRom}, wr, true), {am:f.ch, rom:f.nameRom}, "f:"+f.ch);
+  return lsQ(mk("Listening · letters", f.ch, true, "Which letter did you hear?", {l:f.ch, r:f.nameRom}, wr, true), {am:f.say, rom:f.nameRom}, "f:"+f.ch);
 }
 const LS_TESTS = ["lis-mean","lis-word","lis-type","lis-letter"];
 function lsTopic(id){

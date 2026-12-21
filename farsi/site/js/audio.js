@@ -58,7 +58,7 @@ const sayBtn = (am, cls="") => canSay(am) ? `<button class="say ${cls}" data-act
 function addSayButtons(root){
   root.querySelectorAll(".am").forEach(el=>{
     if(el.closest("button,.say,.nosay")) return;
-    const am = el.textContent;
+    const am = el.dataset.say || el.textContent;   // data-say: a letter whose clip has another name (see alphabet.js)
     const nx = el.nextElementSibling;
     if(!canSay(am) || el.querySelector(".say") || (nx && (nx.classList.contains("say") || nx.classList.contains("sbtns")))) return;
     // a word on a line of its own gets the button beside it, not on the next line

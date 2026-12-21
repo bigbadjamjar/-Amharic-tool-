@@ -266,7 +266,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const ri=n=>Math.floor(Math.random()*n);
 const pick=a=>a[ri(a.length)];
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
-const A=(am,rom)=>`<span class="am">${esc(am)}</span>`+(rom?`<span class="rom">${esc(rom)}</span>`:"");
+const A=(am,rom,say)=>`<span class="am"${say?` data-say="${esc(say)}"`:""}>${esc(am)}</span>`+(rom?`<span class="rom">${esc(rom)}</span>`:"");
 // Table titles write the transcription in plain text ("هستم hastam, I am", "خوب (khub)"): mark it so the switch hides it.
 const ttl=s=>esc(s).replace(/^([\u0600-\u06FF\u200c ]+) ([^,]+),/,'<span class="am">$1</span> <span class="rom">$2</span>,').replace(/([\u0600-\u06FF\u200c]+) \(([^)]+)\)/g,'<span class="am">$1</span> <span class="rom">$2</span>');
 const fmt=s=>esc(s).replace(/\{([^|}]+)\|([^}]*)\}/g,(_,a,r)=>`<span class="am">${a}</span> <span class="rom">${r}</span>`);
@@ -522,6 +522,8 @@ function topic(id){
   return {name:"Everything mixed",desc:"Letters, course, pronouns and verbs",gen:()=>pick([qFidRec,qFidType,()=>qLesson(FULL),()=>qLesson(FULL),qPronoun,qVerb])()};
 }
 const QN=10;
+// In a question about a letter, the letter's ▶ says its name (data-say is read by addSayButtons in audio.js).
+const qLetSay = (q,t) => String(q.srs||"").startsWith("f:") ? ` data-say="${esc(letterSay(t))}"` : "";
 const qAns = q => q.type==="mc"?q.opts[q.ans].l:q.answer;
 const qKey = q => q.type+"|"+q.big+"|"+qAns(q);
 /* sentences */
@@ -797,7 +799,7 @@ function renderTest(){
       Q.misses.forEach(m=>{const q=m.q, am=!q.en&&(q.type!=="mc"||q.optAm), rom=q.type!=="mc"?q.rom:q.opts[q.ans].r;
         if(q.listen){ h+=`<div class="miss">🔊 <span class="am">${esc(q.listen)}</span>`+(q.heardRom?` <span class="rom">${esc(q.heardRom)}</span>`:"")+(q.heardEn?` · ${esc(q.heardEn)}`:"")+
           `<br><span class="count">You ${q.type==="type"?"typed":"chose"} <s class="${am?"am":""}">${esc(m.p||"nothing")}</s></span></div>`; return; }
-        h+=`<div class="miss"><span class="${q.bigAm?"am":""}">${esc(q.big)}</span> → <b class="${am?"am":""}">${esc(qAns(q))}</b>`+(rom?` <span class="rom">${esc(rom)}</span>`:"")+
+        h+=`<div class="miss"><span class="${q.bigAm?"am":""}"${qLetSay(q,q.big)}>${esc(q.big)}</span> → <b class="${am?"am":""}"${qLetSay(q,qAns(q))}>${esc(qAns(q))}</b>`+(rom?` <span class="rom">${esc(rom)}</span>`:"")+
            `<br><span class="count">You ${q.type==="type"?"typed":q.type==="order"||m.built?"built":q.type==="slot"?"also tried":"chose"} <s class="${am?"am":""}">${esc(m.p||"nothing")}</s></span></div>`;});
       h+=`</div>`;}
     return h+`<div class="stack" style="margin-top:16px">${Q.id==="miss"&&!S.miss.length||Q.id==="due"&&!srsDue(S.srs).length?"":`<button class="btn primary wide" data-act="start" data-v="${Q.id}">${Q.id==="miss"?"More mistakes":Q.id==="due"?"Review more":Q.id==="daily"?"Another session":"Try again"}</button>`}<button class="btn wide" data-act="mode" data-v="prog">See my progress</button><button class="btn wide" data-act="quit">Choose another test</button></div>`;
@@ -807,7 +809,7 @@ function renderTest(){
   if(bsAll(q)) slotAsOrder(q);
   let h=`<div class="prog"><i style="width:${(Q.i+(answered?1:0))/QN*100}%"></i></div>
    <div class="bar" style="margin:0"><span class="count">Question ${Q.i+1} of ${QN}</span><button class="link" data-act="quit">End test</button></div>
-   <div class="q ${q.type==="type"&&!q.listen?"slim":""} ${q.listen?"lsq":""}">`+(q.listen?lsHead(q,answered):`<div class="kind">${esc(q.kind)}</div><div class="big ${q.bigAm?"am":""} ${q.kind==="Letters"&&!answered||q.parts?"nosay":""}">${esc(q.big)}</div>${bigR?`<div class="rom bigrom">${esc(bigR)}</div>`:""}${q.clock?clockSVG(q.clock[0],q.clock[1],92):""}${q.parts?drSayBtn(q.parts):""}<div class="sub ${q.subRom?"rom":""}">${bsAll(q)?"Tap the words in the right order":!q.subRom&&!qNoRom(q)&&ETH_RE.test(q.sub||"")?romRuns(q.sub):esc(q.sub)}</div>`)+`</div>`;
+   <div class="q ${q.type==="type"&&!q.listen?"slim":""} ${q.listen?"lsq":""}">`+(q.listen?lsHead(q,answered):`<div class="kind">${esc(q.kind)}</div><div class="big ${q.bigAm?"am":""} ${q.kind==="Letters"&&!answered||q.parts?"nosay":""}"${qLetSay(q,q.big)}>${esc(q.big)}</div>${bigR?`<div class="rom bigrom">${esc(bigR)}</div>`:""}${q.clock?clockSVG(q.clock[0],q.clock[1],92):""}${q.parts?drSayBtn(q.parts):""}<div class="sub ${q.subRom?"rom":""}">${bsAll(q)?"Tap the words in the right order":!q.subRom&&!qNoRom(q)&&ETH_RE.test(q.sub||"")?romRuns(q.sub):esc(q.sub)}</div>`)+`</div>`;
   let ok;
   if(q.type==="type"){
     h+=q.en?enInHTML(Q):kbHTML(Q); ok=Q.result==="ok";
@@ -831,7 +833,7 @@ function renderTest(){
     h+=`</div>`;
   }
   if(answered){
-    h+=`<p class="fb ${ok?"good":"bad"}">${ok&&Q.near?`Correct. Check the spelling: <b>${esc(q.answer)}</b>`:ok&&q.en&&Q.typed&&enNorm(Q.typed)!==enNorm(q.answer)?`Correct. In full: <b>${esc(q.answer)}</b>`:ok?"Correct":q.type==="slot"&&Q.slot&&!bsAll(q)?`Built, with ${Q.slot.errs.length} wrong ${Q.slot.errs.length===1?"pick":"picks"}. The sentence is:`:q.type==="order"||q.type==="slot"?"Not quite. The right order is:":q.type==="type"&&q.en?`Not quite. It is <b>${esc(q.answer)}</b>`:q.type==="type"?`Not quite. It is <span class="am">${esc(q.answer)}</span>`:"Not quite. The answer is highlighted in green."}</p>${q.type==="order"||q.type==="slot"?`<p class="ans"><span class="am">${esc(q.answer)}</span><span class="rom">${esc(q.rom)}</span></p>`:""}
+    h+=`<p class="fb ${ok?"good":"bad"}">${ok&&Q.near?`Correct. Check the spelling: <b>${esc(q.answer)}</b>`:ok&&q.en&&Q.typed&&enNorm(Q.typed)!==enNorm(q.answer)?`Correct. In full: <b>${esc(q.answer)}</b>`:ok?"Correct":q.type==="slot"&&Q.slot&&!bsAll(q)?`Built, with ${Q.slot.errs.length} wrong ${Q.slot.errs.length===1?"pick":"picks"}. The sentence is:`:q.type==="order"||q.type==="slot"?"Not quite. The right order is:":q.type==="type"&&q.en?`Not quite. It is <b>${esc(q.answer)}</b>`:q.type==="type"?`Not quite. It is <span class="am"${qLetSay(q,q.answer)}>${esc(q.answer)}</span>`:"Not quite. The answer is highlighted in green."}</p>${q.type==="order"||q.type==="slot"?`<p class="ans"><span class="am">${esc(q.answer)}</span><span class="rom">${esc(q.rom)}</span></p>`:""}
 ${q.parts&&q.bigRom?`<p class="drans"><span class="am nosay norom-auto">${esc(q.parts.join(" "))}</span>${drSayBtn(q.parts)}${bigR?"":` <span class="rom">${esc(q.bigRom)}</span>`}</p>`:""}${q.ansParts?`<p class="drans">${drSayBtn(q.ansParts,"Hear the answer")}</p>`:""}
 ${q.en&&!ok&&Q.typed.trim()?`<button class="link" data-act="t-own">I was right: count it</button>`:""}
 ${glossQHTML(q)}
