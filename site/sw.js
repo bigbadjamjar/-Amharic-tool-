@@ -55,6 +55,7 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.origin === location.origin && url.pathname.startsWith("/farsi/")) return;   // the Farsi app has its own service worker
   if (isClip(url)) e.respondWith(clip(req));
   else if (isFont(url)) e.respondWith(font(req));
   else if (url.origin === location.origin) e.respondWith(shell(req));

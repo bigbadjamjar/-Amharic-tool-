@@ -12,3 +12,4 @@ jobs:
         with:
           node-version: 20
       - run: node tests/run.mjs
+      - run: node farsi/tests/run.mjs
