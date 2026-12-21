@@ -37,6 +37,16 @@ jobs:
       - name: Rebuild the pages for search engines
         run: node tools/make_learn_page.mjs
 
+      # The Farsi app (farsi/) is published inside the same site, at /farsi/.
+      - name: Check the Farsi app
+        run: node farsi/tests/run.mjs
+
+      - name: Add the Farsi app at /farsi/
+        run: |
+          python3 farsi/tools/audio_manifest.py
+          rm -rf site/farsi
+          cp -r farsi/site site/farsi
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farsi App: learn Persian free, with audio</title>
+<meta name="description" content="Learn Persian (Farsi) free on your phone or computer: read the Persian alphabet, work through topic lessons with audio, verb tables, stories, culture notes and tests. Works offline, no account needed.">
+<link rel="canonical" href="https://amharicapp.com/farsi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Farsi App">
+<meta property="og:title" content="Farsi App: learn Persian free, with audio">
+<meta property="og:description" content="Read the Persian alphabet, learn through topic lessons with audio, verb tables, stories and tests. Free, works offline.">
+<meta property="og:url" content="https://amharicapp.com/farsi/">
+<meta property="og:image" content="https://amharicapp.com/farsi/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Farsi App","url":"https://amharicapp.com/farsi/","description":"A free course for learning Persian (Farsi), with the Persian alphabet, topic lessons with audio, verb tables, reading stories, culture notes and tests.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":"en","about":{"@type":"Language","name":"Persian","alternateName":"fa"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+<meta name="theme-color" content="#413c58">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Farsi App">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/schemes.css">
+<script>/* the chosen colour scheme, before anything shows (see js/schemes.js) */try{var sc=localStorage.getItem("farsi-scheme");if(sc&&sc!=="summer")document.documentElement.setAttribute("data-scheme",sc)}catch(e){}</script>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand">
+      <h1><button class="brandbtn" data-act="mode" data-v="welcome" title="About this app" aria-label="Farsi App: about this app"><span lang="fa" dir="rtl">فارسی</span><em class="long">Farsi App</em></button></h1>
+      <div class="tools">
+        <button class="romtoggle" id="romtoggle" data-act="rom" aria-pressed="true" aria-label="Transcription" title="Show transcription"><i></i><span class="full">Transcription</span><span class="short">abc</span></button>
+        <button class="ratebtn" id="ratebtn" data-act="rate" title="Audio speed: tap for slower">1×</button>
+        <button class="findbtn" id="findbtn" data-act="mode" data-v="find" aria-pressed="false" aria-label="Search" title="Search every word"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        <button class="whobtn" id="whobtn" data-act="mode" data-v="me" aria-pressed="false" title="Profiles and backup" aria-label="Profiles and backup"><span class="av">?</span><span class="nm">Profiles</span></button>
+      </div>
+    </div>
+    <div class="seg" role="tablist">
+      <button role="tab" id="tab-welcome" data-act="mode" data-v="welcome" title="The home page: what's in the app and how to start">Home</button>
+      <button role="tab" id="tab-course" data-act="mode" data-v="course" title="Alphabet, units, stories and culture">Learn</button>
+      <button role="tab" id="tab-ref" data-act="mode" data-v="ref" title="Pronouns, verbs and extra words">Tables</button>
+      <button role="tab" id="tab-test" data-act="mode" data-v="test">Test</button>
+      <button role="tab" id="tab-prog" data-act="mode" data-v="prog">Progress</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app">
+  <!-- Shown only until the app starts (and to search engines): it is replaced as soon as the app draws its first page. -->
+  <h2>Learn Persian free, with audio</h2>
+  <p>The Farsi App teaches Persian (<span lang="fa" dir="rtl">فارسی</span>), the language of Iran: read the Persian alphabet, work through topic lessons with audio, verb tables, reading stories, culture notes and tests. It is free, works offline and needs no account.</p>
+  <noscript><p>The app needs JavaScript turned on.</p></noscript>
+</main>
+<!-- Data first, then the verb engine, then the app. Plain scripts (not modules) so the page also works opened straight from disk. -->
+<script src="audio/manifest.js"></script>
+<script src="js/data/tables.js"></script>
+<script src="js/data/course.js"></script>
+<script src="js/data/verbs.js"></script>
+<script src="js/data/vocab.js"></script>
+<script src="js/data/alphabet.js"></script>
+<script src="js/data/sentences.js"></script>
+<script src="js/data/builder.js"></script>
+<script src="js/data/dialogues.js"></script>
+<script src="js/data/stories.js"></script>
+<script src="js/data/culture.js"></script>
+<script src="js/data/everyday.js"></script>
+<script src="js/data/gloss.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/english.js"></script>
+<script src="js/rom.js"></script>
+<script src="js/gloss.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/goal.js"></script>
+<script src="js/builder.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/profiles.js"></script>
+<script src="js/listen.js"></script>
+<script src="js/drills.js"></script>
+<script src="js/games.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/iran.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/schemes.js"></script>
+<script src="js/support.js"></script>
+<script src="js/welcome.js"></script>
+<script src="js/find.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/report.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
