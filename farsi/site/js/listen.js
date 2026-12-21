@@ -10,11 +10,11 @@ function lsItems(N, what){
   const seen = new Set(), out = [];
   const add = x => { const k = sayKey(x.am); if(!seen.has(k) && clipFor(x.am)){ seen.add(k); out.push(x); } };
   if(what !== "sent") FULL.filter(n=>n<=N).forEach(n=>(LMAP[n].vocab||[]).forEach(w=>add({am:w[0],rom:w[1],en:w[2],l:n,w:1})));
-  if(what !== "words") SENT.filter(x=>x.l<=N).forEach(x=>add({am:x.am,rom:x.rom,en:x.en,l:x.l,w:0}));
+  if(what !== "words") SENT.filter(x=>x.l<=N).forEach(x=>add({am:x.am,rom:x.rom,en:x.en,l:x.l,w:0,wam:x.wam}));   // spoken or written, as the Show switch says (register.js)
   return out;
 }
 const lsLetters = () => FID.filter(f=>clipFor(f.ch));
-const lsQ = (q, x, key) => Object.assign(q, {listen:x.am, heardRom:x.rom||"", heardEn:x.en||"", srs:key||"l:"+x.am});
+const lsQ = (q, x, key) => Object.assign(q, {listen:x.am, heardRom:x.rom||"", heardEn:x.en||"", srs:key||"l:"+(x.wam||x.am)});
 // 1. Hear it, pick the meaning
 function qListenMean(N, what, x0){
   const pool = lsItems(N, what); if(pool.length < 4) return null;
@@ -73,7 +73,8 @@ function lsMenu(){
    <div class="note bset"><h4>Listening settings</h4>
     <p class="count">Units</p><select id="ls-upto" class="sel" aria-label="Units for listening"><option value="0">All units</option>${FULL.map(n=>`<option value="${n}" ${L.upto===n?"selected":""}>Units 1 to ${n}</option>`).join("")}</select>
     <p class="count">Use</p>${mini("ls-what",LS_WHAT,L.what)}
-    <p class="count bhelp">${lsItems(L.upto,L.what).length} recordings to practise with. “Use” applies to the first two tests; dictation always uses words and short phrases. Audio speed is set with the ${esc(sayRate+"×")} button at the top.</p></div>`;
+    <p class="count">Sentences</p>${regTestMini()}
+    <p class="count bhelp">${lsItems(L.upto,L.what).length} recordings to practise with. “Use” applies to the first two tests; dictation always uses words and short phrases. “Sentences” picks everyday spoken Persian or the written language. Audio speed is set with the ${esc(sayRate+"×")} button at the top.</p></div>`;
 }
 // The top of a listening question: big play button, a slower one, and (after answering) what was said
 const lsSlow = () => sayRate>.5 ? Math.max(.5, Math.round(sayRate*.7*100)/100) : 0;

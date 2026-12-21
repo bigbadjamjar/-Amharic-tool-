@@ -14,11 +14,14 @@ function dgStop(){ if(DG.playing>=0 || DG.side){ DG.tok++; stopAm(); DG.playing=
 const dgHere = (tok) => tok===DG.tok && S.mode==="course" && S.lesson===DG.n && S.lview==="dlg";
 
 function dgBubble(d, i, opt){
-  const [sp, am, rom, en] = d.lines[i], p = d.who[sp], you = DG.side===sp;
+  const line = d.lines[i], [sp, , , en] = line, p = d.who[sp], you = DG.side===sp;
+  // spoken and/or written, as the Show switch says (register.js). Each form has its own play button.
+  const one = (f, wr) => `<div class="bline"><span class="am nosay">${esc(f[0])}</span>${canSay(f[0])||clipFor(f[0],p.g)?`<span class="sbtns"><button class="say" data-act="${wr?"dg-say-w":"dg-say-s"}" data-v="${i}" aria-label="Listen" title="Listen">▶</button>${typeof micBtn==="function"?micBtn(f[0],p.g):""}</span>`:""}</div>${f[1]?`<span class="rom">${esc(f[1])}</span>`:""}`;
+  const main = regMain(line.s, line.w);
   return `<div class="bub ${sp==="A"?"l":"r"} ${you?"you":""} ${opt.now?"now":""}">
     <div class="bwho">${esc(p.name)}${you?" (you)":""}</div>
-    <div class="bline"><span class="am nosay">${esc(am)}</span>${canSay(am)||clipFor(am,p.g)?`<span class="sbtns"><button class="say" data-act="dg-say" data-v="${i}" aria-label="Listen" title="Listen">▶</button>${typeof micBtn==="function"?micBtn(am,p.g):""}</span>`:""}</div>
-    ${rom?`<span class="rom">${esc(rom)}</span>`:""}${DG.en||opt.en?`<span class="en">${esc(en)}</span>`:""}${glossHTML(am,rom)}</div>`;
+    ${regLines(line.s, line.w, one)}
+    ${DG.en||opt.en?`<span class="en">${esc(en)}</span>`:""}${glossHTML(main[0],main[1])}</div>`;
 }
 
 function dialogueHTML(l){
@@ -28,14 +31,14 @@ function dialogueHTML(l){
   if(!DG.side){
     const all = DG.playing>=0;
     return `<h3 class="dtitle">${esc(d.title)}</h3><p class="lead">${esc(d.scene)}</p>
-      <div class="dbar"><button class="btn ${all?"":"primary"}" data-act="${all?"dg-stop":"dg-all"}">${all?"■ Stop":"▶ Play it all"}</button>${enBtn}</div>
+      <div class="dbar"><button class="btn ${all?"":"primary"}" data-act="${all?"dg-stop":"dg-all"}">${all?"■ Stop":"▶ Play it all"}</button>${enBtn}</div>${regBar()}
       <div class="dlg">${d.lines.map((_,i)=>dgBubble(d,i,{now:DG.playing===i})).join("")}</div>
       <div class="note"><h4>Your turn: take a part</h4><p>You hear the other person, then answer. Choose your reply from three, or build it word by word.</p>
        ${mini("dg-how",[["pick","Choose"],["build","Build"]],DG.how)}
        <div class="btns dparts"><button class="btn primary" data-act="dg-side" data-v="A">Be ${esc(A.name)}</button><button class="btn primary" data-act="dg-side" data-v="B">Be ${esc(B.name)}</button></div></div>`;
   }
   const me = d.who[DG.side], them = d.who[dgOther(DG.side)];
-  let h = `<div class="dbar"><button class="back" data-act="dg-quit">‹ Whole dialogue</button>${enBtn}</div>
+  let h = `<div class="dbar"><button class="back" data-act="dg-quit">‹ Whole dialogue</button>${enBtn}</div>${regBar()}
     <p class="lead">You are <b>${esc(me.name)}</b>, talking to ${esc(them.name)}. ${esc(d.scene)}</p>
     <div class="dlg">`;
   for(let i=0;i<DG.shown;i++) h += dgBubble(d, i, {now:DG.playing===i});
@@ -110,6 +113,7 @@ function dgPlayAll(from){
 function dgAct(a, v){
   const d = DMAP[DG.n]; if(!d) return false;
   if(a==="dg-say"){ dgStop(); playAm(d.lines[+v][1], 0, dgVoice(d, +v)); return true; }
+  if(a==="dg-say-s"||a==="dg-say-w"){ dgStop(); const l = d.lines[+v]; playAm((a==="dg-say-s"?l.s:l.w)[0], 0, dgVoice(d, +v)); return true; }
   if(a==="dg-en"){ DG.en = !DG.en; return false; }
   if(a==="dg-how"){ DG.how = v; DG.opts = null; DG.bad = []; DG.built = []; if(DG.result==="no") DG.result = null; return false; }
   if(a==="dg-all"){ dgStop(); dgPlayAll(0); return true; }

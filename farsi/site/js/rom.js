@@ -57,7 +57,7 @@ const ROMW = (() => {
     Object.values(x).forEach(y => walk(y, depth + 1));
   };
   const src = [];
-  try { src.push(LESSONS, EXTRA, SENT, PR, POLITE, T, PARTS, DIALOGUES, VLIST); } catch (e) {}
+  try { src.push(LESSONS, EXTRA, SENT, PR, POLITE, T, PARTS, DIALOGUES, VLIST, Object.values(SPOKEN)); } catch (e) {}
   ["BVERBS", "BOBJ", "BTIME", "BWHEN_MORE"].forEach(n => { try { src.push(eval(n)); } catch (e) {} });
   src.forEach(s => walk(s, 0));
   const out = {};

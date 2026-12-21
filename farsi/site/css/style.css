@@ -841,3 +841,11 @@ input.sel{border:1.5px solid var(--line);border-radius:10px;min-height:42px}
 .krow.kfn button.w2{flex:2 1 0}
 .fakb > .tin, .fakb > input{margin-bottom:6px}
 .ncard .sym.am.long{font-size:1.3rem;letter-spacing:-.02em}
+
+/* spoken / written switch (js/register.js) */
+.regbar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.regbar .count{margin:0}
+.wr{display:block;margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);opacity:.85}
+.wtag{display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);direction:ltr;text-align:left}
+.row .form .wr .am,.wr .bline .am{font-size:1.05rem}
+.bub .wr{margin-top:4px}

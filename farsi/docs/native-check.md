@@ -218,6 +218,184 @@ All 129 practice sentences in the course were written for this app and none has 
 | 19 | بعد از شام چای می‌خوریم. | ba'd az shām chāy mikhorim. | After dinner we have tea. |  |  |
 | 19 | هوا سرد است ولی آفتابی است. | havā sard ast vali āftābi ast. | It's cold but sunny. |  |  |
 
+## Spoken (everyday) forms
+
+The app can show every sentence and dialogue line as it is written, as it is said in everyday Tehran speech, or both. These 171 spoken forms were written for the app and have not been checked. Please check that each is how people really say it, and that the informal spelling is one people would recognise. (The other 43 are said just as they are written.)
+
+| Unit | Written | Spoken | Transcription | English | OK? / correction |
+|---|---|---|---|---|---|
+| 1 | سلام، حال شما چطور است؟ | سلام، حالتون چطوره؟ | salām, hāletun chetore? | Hello, how are you? (polite) |  |
+| 1 | خوبم، ممنون. شما چطورید؟ | خوبم، ممنون. شما چطورین؟ | khubam, mamnun. shomā chetorin? | I'm fine, thanks. How are you? |  |
+| 1 | من هم خوبم، مرسی. | منم خوبم، مرسی. | manam khubam, mersi. | I'm fine too, thanks. |  |
+| 2 | اسم من سارا است. | اسمم ساراست. | esmam sārāst. | My name is Sara. |  |
+| 2 | اسم شما چیست؟ | اسمتون چیه؟ | esmetun chiye? | What is your name? |  |
+| 2 | اهل کجا هستید؟ | اهل کجایین؟ | ahl-e kojāyin? | Where are you from? |  |
+| 2 | من اهل انگلیس هستم. | من اهل انگلیسم. | man ahl-e engelisam. | I'm from England. |  |
+| 2 | او ایرانی است. | اون ایرانیه. | un irāniye. | He is Iranian. / She is Iranian. |  |
+| 2 | من دانشجو هستم. | من دانشجوام. | man dāneshju-am. | I'm a student. |  |
+| 2 | من دکتر نیستم، معلم هستم. | من دکتر نیستم، معلمم. | man doktor nistam, mo'allemam. | I'm not a doctor, I'm a teacher. |  |
+| 2 | شما فارسی بلدید؟ | شما فارسی بلدین؟ | shomā fārsi baladin? | Do you know Persian? |  |
+| 2 | کمی فارسی بلدم. | یه کم فارسی بلدم. | ye kam fārsi baladam. | I know a little Persian. |  |
+| 3 | این مادر من است. | این مامانمه. | in māmāname. | This is my mother. |  |
+| 3 | پدرم معلم است. | بابام معلمه. | bābām mo'alleme. | My father is a teacher. |  |
+| 3 | من یک برادر و دو خواهر دارم. | من یه برادر و دو تا خواهر دارم. | man ye barādar o do tā khāhar dāram. | I have one brother and two sisters. |  |
+| 3 | خواهر بزرگم در تهران است. | خواهر بزرگم تهرانه. | khāhar-e bozorgam tehrāne. | My older sister is in Tehran. |  |
+| 3 | آنها بچه‌های من هستند. | اونا بچه‌هامن. | unā bachchehāman. | They are my children. |  |
+| 3 | دوست‌دخترم ایرانی است. | دوست‌دخترم ایرانیه. | dustdokhtaram irāniye. | My girlfriend is Iranian. |  |
+| 3 | خانواده‌ی او خیلی مهربان است. | خانواده‌ش خیلی مهربونن. | khānevāde-sh kheyli mehrabunan. | Her family is very kind. / His family is very kind. |  |
+| 3 | این خانه‌ی بزرگ مال ماست. | این خونه‌ی بزرگ مال ماست. | in khune-ye bozorg māl-e māst. | This big house is ours. |  |
+| 4 | ماشین دارید؟ | ماشین دارین؟ | māshin dārin? | Do you have a car? |  |
+| 4 | چند بچه دارید؟ | چند تا بچه دارین؟ | chand tā bachche dārin? | How many children do you have? |  |
+| 4 | دو پسر و یک دختر داریم. | دو تا پسر و یه دختر داریم. | do tā pesar o ye dokhtar dārim. | We have two sons and a daughter. |  |
+| 4 | او سه گربه دارد. | اون سه تا گربه داره. | un se tā gorbe dāre. | She has three cats. / He has three cats. |  |
+| 4 | هیچ پولی ندارم. | اصلاً پول ندارم. | aslan pul nadāram. | I have no money at all. |  |
+| 4 | این چند است؟ | این چنده؟ | in chande? | How much is this? |  |
+| 6 | بانک کنار بازار است. | بانک کنار بازاره. | bānk kenār-e bāzāre. | The bank is next to the bazaar. |  |
+| 6 | کتاب روی میز است. | کتاب رو میزه. | ketāb ru mize. | The book is on the table. |  |
+| 6 | دانشگاه از اینجا دور است؟ | دانشگاه از اینجا دوره؟ | dāneshgāh az injā dure? | Is the university far from here? |  |
+| 6 | نه، خیلی نزدیک است. | نه، خیلی نزدیکه. | na, kheyli nazdike. | No, it's very near. |  |
+| 6 | مادرم خانه است. | مامانم خونه‌ست. | māmānam khune-st. | My mother is at home. |  |
+| 7 | یک چای، لطفاً. | یه چایی، لطفاً. | ye chāyi, lotfan. | A tea, please. |  |
+| 7 | قهوه می‌خواهید یا چای؟ | قهوه می‌خواین یا چایی؟ | ghahve mikhāyn yā chāyi? | Would you like coffee or tea? |  |
+| 7 | چای می‌خواهم، با قند. | چایی می‌خوام، با قند. | chāyi mikhām, bā ghand. | I'd like tea, with sugar lumps. |  |
+| 7 | نه، ممنون. گرسنه نیستم. | نه، مرسی. گشنه نیستم. | na, mersi. goshne nistam. | No, thanks. I'm not hungry. |  |
+| 7 | این غذا خیلی خوشمزه است! | این غذا خیلی خوشمزه‌ست! | in ghazā kheyli khoshmaze-st! | This food is really tasty! |  |
+| 7 | این کتاب را می‌خواهم. | این کتابو می‌خوام. | in ketābo mikhām. | I want this book. |  |
+| 8 | هر روز ساعت هفت بیدار می‌شوم. | هر روز ساعت هفت بیدار می‌شم. | har ruz sā'at-e haft bidār misham. | Every day I wake up at seven. |  |
+| 8 | صبح‌ها چای می‌خورم. | صبحا چایی می‌خورم. | sobhā chāyi mikhoram. | In the mornings I have tea. |  |
+| 8 | کجا کار می‌کنید؟ | کجا کار می‌کنین؟ | kojā kār mikonin? | Where do you work? |  |
+| 8 | من در بانک کار می‌کنم. | من تو بانک کار می‌کنم. | man tu bānk kār mikonam. | I work in a bank. |  |
+| 8 | فردا به بازار می‌روم. | فردا می‌رم بازار. | fardā miram bāzār. | I'm going to the bazaar tomorrow. |  |
+| 8 | او خوب فارسی حرف می‌زند. | اون خوب فارسی حرف می‌زنه. | un khub fārsi harf mizane. | She speaks Persian well. / He speaks Persian well. |  |
+| 9 | دیروز به بازار رفتم. | دیروز رفتم بازار. | diruz raftam bāzār. | Yesterday I went to the bazaar. |  |
+| 9 | دیشب یک فیلم دیدیم. | دیشب یه فیلم دیدیم. | dishab ye film didim. | Last night we watched a film. |  |
+| 9 | خانه بودم، کار نکردم. | خونه بودم، کار نکردم. | khune budam, kār nakardam. | I was at home, I didn't work. |  |
+| 9 | خبر را شنیدی؟ | خبرو شنیدی؟ | khabaro shenidi? | Did you hear the news? |  |
+| 9 | دو روز پیش به تهران رسیدم. | دو روز پیش رسیدم تهران. | do ruz pish residam tehrān. | I arrived in Tehran two days ago. |  |
+| 9 | پارسال یک ماشین خریدند. | پارسال یه ماشین خریدن. | pārsāl ye māshin kharidan. | They bought a car last year. |  |
+| 9 | چرا دیروز نیامدی؟ | چرا دیروز نیومدی؟ | cherā diruz nayomadi? | Why didn't you come yesterday? |  |
+| 11 | ببخشید، این چند است؟ | ببخشید، این چنده؟ | bebakhshid, in chande? | Excuse me, how much is this? |  |
+| 11 | پنجاه هزار تومان است. | پنجاه هزار تومنه. | panjāh hezār tomane. | It's fifty thousand tomans. |  |
+| 11 | خیلی گران است! | خیلی گرونه! | kheyli gerune! | That's very expensive! |  |
+| 11 | تخفیف می‌دهید؟ | تخفیف می‌دین؟ | takhfif midin? | Will you give me a discount? |  |
+| 11 | یک کیلو سیب، لطفاً. | یه کیلو سیب، لطفاً. | ye kilu sib, lotfan. | A kilo of apples, please. |  |
+| 11 | تومان یا ریال؟ | تومن یا ریال؟ | toman yā riyāl? | Tomans or rials? |  |
+| 11 | قابل ندارد. | قابل نداره. | ghābel nadāre. | It's nothing (no charge, really). |  |
+| 11 | خواهش می‌کنم، بفرمایید. | خواهش می‌کنم، بفرمایین. | khāhesh mikonam, befarmāyin. | Please, here you are. |  |
+| 12 | لطفاً مستقیم بروید. | لطفاً مستقیم برین. | lotfan mostaghim berin. | Please go straight on. |  |
+| 12 | سر چهارراه دست چپ بروید. | سر چهارراه برین دست چپ. | sar-e chahārrāh berin dast-e chap. | Turn left at the crossroads. |  |
+| 12 | همین‌جا نگه دارید، لطفاً. | همین‌جا نگه دارین، لطفاً. | haminjā negah dārin, lotfan. | Stop right here, please. |  |
+| 12 | اتوبوس کی می‌آید؟ | اتوبوس کی میاد؟ | otobus key miyād? | When does the bus come? |  |
+| 12 | از اینجا تا میدان چقدر راه است؟ | از اینجا تا میدون چقدر راهه؟ | az injā tā meydun cheghadr rāhe? | How far is it from here to the square? |  |
+| 12 | بیا اینجا بنشین. | بیا اینجا بشین. | biyā injā beshin. | Come and sit here. |  |
+| 12 | نرو، بمان! | نرو، بمون! | naro, bemun! | Don't go, stay! |  |
+| 13 | می‌خواهم به اصفهان بروم. | می‌خوام برم اصفهان. | mikhām beram esfahān. | I want to go to Isfahan. |  |
+| 13 | فردا می‌توانی بیایی؟ | فردا می‌تونی بیای؟ | fardā mituni biyāy? | Can you come tomorrow? |  |
+| 13 | برویم چای بخوریم. | بریم چایی بخوریم. | berim chāyi bokhorim. | Let's go and have tea. |  |
+| 13 | شاید به سینما برویم. | شاید بریم سینما. | shāyad berim sinamā. | Maybe we'll go to the cinema. |  |
+| 13 | حتماً می‌آیم! | حتماً میام! | hatman miyām! | I'll definitely come! |  |
+| 13 | شما را به عروسی دعوت می‌کنیم. | شما رو به عروسی دعوت می‌کنیم. | shomā ro be arusi da'vat mikonim. | We're inviting you to the wedding. |  |
+| 14 | گرسنه‌ای؟ | گشنه‌ای؟ | goshne-i? | Are you hungry? |  |
+| 14 | سرم درد می‌کند. | سرم درد می‌کنه. | saram dard mikone. | My head hurts. |  |
+| 14 | سرما خورده‌ام. | سرما خوردم. | sarmā khordam. | I've caught a cold. |  |
+| 14 | خدا بد ندهد! | خدا بد نده! | khodā bad nade! | Oh no, I hope it's nothing! (to someone ill) |  |
+| 14 | دلم برایت تنگ شده. | دلم برات تنگ شده. | delam barāt tang shode. | I miss you. |  |
+| 16 | خوش آمدید، بفرمایید! | خوش اومدین، بفرمایین! | khosh omadin, befarmāyin! | Welcome, please come in! |  |
+| 16 | دستتان درد نکند، خیلی خوشمزه بود. | دستتون درد نکنه، خیلی خوشمزه بود. | dastetun dard nakone, kheyli khoshmaze bud. | Thank you, it was delicious. |  |
+| 16 | خسته نباشید! | خسته نباشین! | khaste nabāshin! | Thank you for all your work! (greeting to someone working) |  |
+| 16 | یک چای دیگر بفرمایید. | یه چایی دیگه بفرمایین. | ye chāyi-ye dige befarmāyin. | Please have another tea. |  |
+| 16 | با اجازه، من باید بروم. | با اجازه، من باید برم. | bā ejāze, man bāyad beram. | Excuse me, I have to go. |  |
+| 17 | دارد باران می‌آید. | داره بارون میاد. | dāre bārun miyād. | It's raining. |  |
+| 17 | بچه که بودم، در تهران زندگی می‌کردم. | بچه که بودم، تهران زندگی می‌کردم. | bachche ke budam, tehrān zendegi mikardam. | When I was a child, I lived in Tehran. |  |
+| 17 | هر تابستان به شمال می‌رفتیم. | هر تابستون می‌رفتیم شمال. | har tābestun miraftim shomāl. | Every summer we used to go to the north. |  |
+| 17 | هنوز در تهران زندگی می‌کند. | هنوز تهران زندگی می‌کنه. | hanuz tehrān zendegi mikone. | She still lives in Tehran. / He still lives in Tehran. |  |
+| 17 | دیگر سیگار نمی‌کشم. | دیگه سیگار نمی‌کشم. | dige sigār nemikesham. | I don't smoke any more. |  |
+| 17 | معمولاً شب‌ها موسیقی گوش می‌دهم. | معمولاً شبا موزیک گوش می‌دم. | ma'mulan shabā muzik gush midam. | I usually listen to music in the evenings. |  |
+| 17 | گاهی آشپزی می‌کنم. | بعضی وقتا آشپزی می‌کنم. | ba'zi vaghtā āshpazi mikonam. | Sometimes I cook. |  |
+| 18 | تا حالا به ایران رفته‌ای؟ | تا حالا ایران رفتی؟ | tā hālā irān rafti? | Have you ever been to Iran? |  |
+| 18 | نه، هنوز نرفته‌ام. | نه، هنوز نرفتم. | na, hanuz naraftam. | No, I haven't been yet. |  |
+| 18 | دو بار به شیراز رفته‌ام. | دو بار رفتم شیراز. | do bār raftam shirāz. | I've been to Shiraz twice. |  |
+| 18 | هرگز دریا را ندیده‌ام. | تا حالا دریا ندیدم. | tā hālā daryā nadidam. | I've never seen the sea. |  |
+| 18 | این عکس را دیده‌ای؟ | این عکسو دیدی؟ | in akso didi? | Have you seen this photo? |  |
+| 18 | هنوز ناهار نخورده‌ام. | هنوز ناهار نخوردم. | hanuz nāhār nakhordam. | I haven't had lunch yet. |  |
+| 18 | او به خیلی از کشورها سفر کرده است. | اون به خیلی از کشورها سفر کرده. | un be kheyli az keshvarhā safar karde. | She has travelled to lots of countries. / He has… |  |
+| 18 | تخت جمشید را دیده‌اید؟ | تخت جمشیدو دیدین؟ | takht-e jamshido didin? | Have you seen Persepolis? |  |
+| 19 | اگر باران بیاید، خانه می‌مانیم. | اگه بارون بیاد، خونه می‌مونیم. | age bārun biyād, khune mimunim. | If it rains, we'll stay at home. |  |
+| 19 | نیامدم چون خسته بودم. | نیومدم چون خسته بودم. | nayomadam chon khaste budam. | I didn't come because I was tired. |  |
+| 19 | فکر می‌کنم که او راست می‌گوید. | فکر کنم راست می‌گه. | fekr konam rāst mige. | I think she's telling the truth. / …he's telling the truth. |  |
+| 19 | نمی‌دانم کجاست. | نمی‌دونم کجاست. | nemidunam kojāst. | I don't know where it is. |  |
+| 19 | بعد از شام چای می‌خوریم. | بعد از شام چایی می‌خوریم. | ba'd az shām chāyi mikhorim. | After dinner we have tea. |  |
+| 19 | هوا سرد است ولی آفتابی است. | هوا سرده ولی آفتابیه. | havā sarde vali āftābiye. | It's cold but sunny. |  |
+| 1, Ali | سلام سارا! حالت چطور است؟ | سلام سارا! حالت چطوره؟ | salām sārā! hālet chetore? | Hello Sara! How are you? |  |
+| 1, Sara | خب، من باید بروم. خداحافظ! | خب، من باید برم. خداحافظ! | khob, man bāyad beram. khodāhāfez! | Well, I have to go. Goodbye! |  |
+| 2, Maryam | سلام! اسم من مریم است. اسم شما چیست؟ | سلام! اسمم مریمه. اسم شما چیه؟ | salām! esmam maryame. esm-e shomā chiye? | Hello! My name is Maryam. What's your name? |  |
+| 2, Tom | سلام، من تام هستم. خوشبختم. | سلام، من تامم. خوشبختم. | salām, man tāmam. khoshbakhtam. | Hello, I'm Tom. Pleased to meet you. |  |
+| 2, Tom | اهل انگلیس هستم. شما ایرانی هستید؟ | اهل انگلیسم. شما ایرانی هستین؟ | ahl-e engelisam. shomā irāni hastin? | I'm from England. Are you Iranian? |  |
+| 2, Maryam | بله، اهل شیراز هستم. فارسی بلدید؟ | بله، اهل شیرازم. فارسی بلدین؟ | bale, ahl-e shirāzam. fārsi baladin? | Yes, I'm from Shiraz. Do you know Persian? |  |
+| 2, Tom | کمی بلدم. دانشجو هستم. | یه کم بلدم. دانشجوام. | ye kam baladam. dāneshju-am. | I know a little. I'm a student. |  |
+| 3, Neda | این عکس خانواده‌ی من است. | این عکس خانواده‌مه. | in aks-e khānevāde-ame. | This is a photo of my family. |  |
+| 3, Tom | این خانم مادر شماست؟ | این خانم مامانتونه؟ | in khānom māmānetune? | Is this lady your mother? |  |
+| 3, Neda | بله، این مادرم است و این پدرم. | آره، این مامانمه و این بابام. | āre, in māmāname va in bābām. | Yes, this is my mother and this is my father. |  |
+| 3, Tom | این آقا کیست؟ | این آقا کیه؟ | in āghā kiye? | Who is this man? |  |
+| 3, Neda | برادر بزرگم است. اسمش رضا است. | داداش بزرگمه. اسمش رضاست. | dādāsh-e bozorgame. esmesh rezāst. | It's my older brother. His name is Reza. |  |
+| 3, Tom | خانواده‌ی خیلی خوبی است! | چه خانواده‌ی خوبی! | che khānevāde-ye khubi! | What a lovely family! |  |
+| 4, Sara | آقای کریمی، شما بچه دارید؟ | آقای کریمی، شما بچه دارین؟ | āghā-ye karimi, shomā bachche dārin? | Mr Karimi, do you have children? |  |
+| 4, Mr Karimi | بله، دو پسر و یک دختر دارم. | بله، دو تا پسر و یه دختر دارم. | bale, do tā pesar o ye dokhtar dāram. | Yes, I have two sons and a daughter. |  |
+| 4, Sara | چه خوب! ماشین هم دارید؟ | چه خوب! ماشینم دارین؟ | che khub! māshinam dārin? | How nice! Do you have a car too? |  |
+| 4, Mr Karimi | نه، ماشین ندارم. با مترو می‌روم. | نه، ماشین ندارم. با مترو می‌رم. | na, māshin nadāram. bā metro miram. | No, I don't have a car. I go by metro. |  |
+| 4, Sara | من هم ماشین ندارم، ولی یک دوچرخه دارم. | منم ماشین ندارم، ولی یه دوچرخه دارم. | manam māshin nadāram, vali ye docharkhe dāram. | I don't have a car either, but I have a bike. |  |
+| 6, Tom | بازار از اینجا دور است؟ | بازار از اینجا دوره؟ | bāzār az injā dure? | Is the bazaar far from here? |  |
+| 6, Leila | نه، خیلی نزدیک است. پشت آن مسجد است. | نه، خیلی نزدیکه. پشت اون مسجده. | na, kheyli nazdike. posht-e un masjede. | No, it's very near. It's behind that mosque. |  |
+| 7, Waiter | سلام، بفرمایید. چه می‌خواهید؟ | سلام، بفرمایین. چی می‌خواین؟ | salām, befarmāyin. chi mikhāyn? | Hello, go ahead. What would you like? |  |
+| 7, Sara | با قند. یک نان و پنیر هم می‌خواهم. | با قند. یه نون و پنیرم می‌خوام. | bā ghand. ye nun o paniram mikhām. | With sugar. I'd also like some bread and cheese. |  |
+| 7, Waiter | چشم. چیز دیگری می‌خواهید؟ | چشم. چیز دیگه‌ای می‌خواین؟ | chashm. chiz-e dige-i mikhāyn? | Certainly. Would you like anything else? |  |
+| 7, Sara | نه، ممنون. همین کافی است. | نه، مرسی. همین کافیه. | na, mersi. hamin kāfiye. | No, thanks. That's enough. |  |
+| 8, Tom | در یک بانک کار می‌کنم. | تو یه بانک کار می‌کنم. | tu ye bānk kār mikonam. | I work in a bank. |  |
+| 8, Tom | نه، جمعه‌ها کار نمی‌کنم. جمعه‌ها فارسی می‌خوانم. | نه، جمعه‌ها کار نمی‌کنم. جمعه‌ها فارسی می‌خونم. | na, jom'ehā kār nemikonam. jom'ehā fārsi mikhunam. | No, I don't work on Fridays. On Fridays I study Persian. |  |
+| 9, Maryam | دیروز کجا بودی؟ نیامدی! | دیروز کجا بودی؟ نیومدی! | diruz kojā budi? nayomadi! | Where were you yesterday? You didn't come! |  |
+| 9, Ali | ببخشید، مریض بودم. خانه ماندم. | ببخشید، مریض بودم. خونه موندم. | bebakhshid, mariz budam. khune mundam. | Sorry, I was ill. I stayed at home. |  |
+| 9, Ali | بله، خیلی بهترم. دیشب یک فیلم خوب دیدم. | آره، خیلی بهترم. دیشب یه فیلم خوب دیدم. | āre, kheyli behtaram. dishab ye film-e khub didam. | Yes, much better. Last night I watched a good film. |  |
+| 11, Tom | ببخشید آقا، این کیف چند است؟ | ببخشید آقا، این کیف چنده؟ | bebakhshid āghā, in kif chande? | Excuse me, how much is this bag? |  |
+| 11, Tom | خواهش می‌کنم، چند است؟ | خواهش می‌کنم، چنده؟ | khāhesh mikonam, chande? | Please, how much is it? |  |
+| 11, Shopkeeper | هشتصد هزار تومان. | هشتصد هزار تومن. | hashtsad hezār toman. | Eight hundred thousand tomans. |  |
+| 11, Tom | خیلی گران است! تخفیف می‌دهید؟ | خیلی گرونه! تخفیف می‌دین؟ | kheyli gerune! takhfif midin? | That's very expensive! Will you give me a discount? |  |
+| 11, Shopkeeper | برای شما، ششصد هزار تومان. | واسه شما، ششصد هزار تومن. | vāse shomā, sheshsad hezār toman. | For you, six hundred thousand tomans. |  |
+| 11, Tom | باشد، می‌خرم. | باشه، می‌خرم. | bāshe, mikharam. | OK, I'll buy it. |  |
+| 12, Driver | سلام خانم، کجا می‌روید؟ | سلام خانم، کجا می‌رین؟ | salām khānom, kojā mirin? | Hello, where are you going? |  |
+| 12, Sara | میدان آزادی، لطفاً. | میدون آزادی، لطفاً. | meydun-e āzādi, lotfan. | Azadi Square, please. |  |
+| 12, Driver | از این خیابان برویم؟ | از این خیابون بریم؟ | az in khiyābun berim? | Shall we go along this street? |  |
+| 12, Sara | بله. سر چهارراه دست راست بروید. | بله. سر چهارراه برین دست راست. | bale. sar-e chahārrāh berin dast-e rāst. | Yes. Turn right at the crossroads. |  |
+| 12, Driver | اینجا خوب است؟ | اینجا خوبه؟ | injā khube? | Is here OK? |  |
+| 12, Sara | بله، همین‌جا نگه دارید. چقدر می‌شود؟ | بله، همین‌جا نگه دارین. چقدر می‌شه؟ | bale, haminjā negah dārin. cheghadr mishe? | Yes, stop right here. How much is it? |  |
+| 12, Driver | صد هزار تومان. | صد هزار تومن. | sad hezār toman. | A hundred thousand tomans. |  |
+| 13, Tom | هنوز نمی‌دانم. شاید به سینما بروم. | هنوز نمی‌دونم. شاید برم سینما. | hanuz nemidunam. shāyad beram sinamā. | I don't know yet. Maybe I'll go to the cinema. |  |
+| 13, Neda | می‌خواهی با ما به دربند بیایی؟ | می‌خوای با ما بیای دربند؟ | mikhāy bā mā biyāy darband? | Do you want to come to Darband with us? |  |
+| 13, Tom | حتماً! کی برویم؟ | حتماً! کی بریم؟ | hatman! key berim? | Definitely! When shall we go? |  |
+| 13, Neda | جمعه صبح. باید زود بیدار شوی! | جمعه صبح. باید زود بیدار شی! | jom'e sobh. bāyad zud bidār shi! | Friday morning. You'll have to get up early! |  |
+| 13, Tom | مشکلی نیست. می‌توانم ساعت شش بیدار شوم. | مشکلی نیست. می‌تونم ساعت شیش بیدار شم. | moshkeli nist. mitunam sā'at-e shish bidār sham. | No problem. I can get up at six. |  |
+| 14, Doctor | سلام، بفرمایید بنشینید. چه شده؟ | سلام، بفرمایین بشینین. چی شده؟ | salām, befarmāyin beshinin. chi shode? | Hello, please sit down. What's the matter? |  |
+| 14, Ali | سرم درد می‌کند و تب دارم. | سرم درد می‌کنه و تب دارم. | saram dard mikone va tab dāram. | I have a headache and a temperature. |  |
+| 14, Doctor | سرما خورده‌اید. باید استراحت کنید و چای بخورید. | سرما خوردین. باید استراحت کنین و چایی بخورین. | sarmā khordin. bāyad esterāhat konin va chāyi bokhorin. | You've caught a cold. You must rest and drink tea. |  |
+| 16, Maryam's mother | خوش آمدید! بفرمایید تو. | خوش اومدین! بفرمایین تو. | khosh omadin! befarmāyin tu. | Welcome! Please come in. |  |
+| 16, Tom | خیلی ممنون. این گل‌ها برای شماست. | خیلی ممنون. این گلا برا شماست. | kheyli mamnun. in golā barā shomāst. | Thank you very much. These flowers are for you. |  |
+| 16, Maryam's mother | چرا زحمت کشیدید! بفرمایید بنشینید. | چرا زحمت کشیدین! بفرمایین بشینین. | cherā zahmat keshidin! befarmāyin beshinin. | You shouldn't have! Please sit down. |  |
+| 16, Maryam's mother | یک کم دیگر برنج بفرمایید. | یه کم دیگه برنج بفرمایین. | ye kam-e dige berenj befarmāyin. | Please have a bit more rice. |  |
+| 16, Tom | نه، دستتان درد نکند. خیلی خوشمزه بود، ولی سیر شدم. | نه، دستتون درد نکنه. خیلی خوشمزه بود، ولی سیر شدم. | na, dastetun dard nakone. kheyli khoshmaze bud, vali sir shodam. | No, thank you. It was delicious, but I'm full. |  |
+| 16, Maryam's mother | تعارف نکنید! | تعارف نکنین! | ta'ārof nakonin! | Don't be polite, have some more! |  |
+| 17, Leila | در رشت. هر تابستان به دریا می‌رفتیم. | رشت. هر تابستون می‌رفتیم دریا. | rasht. har tābestun miraftim daryā. | In Rasht. Every summer we used to go to the sea. |  |
+| 17, Sara | هنوز آنجا خانواده داری؟ | هنوز اونجا فامیل داری؟ | hanuz unjā fāmil dāri? | Do you still have family there? |  |
+| 17, Leila | بله، مادربزرگم هنوز در رشت زندگی می‌کند. | آره، مامان‌بزرگم هنوز رشت زندگی می‌کنه. | āre, māmānbozorgam hanuz rasht zendegi mikone. | Yes, my grandmother still lives in Rasht. |  |
+| 17, Sara | الان داری چه کار می‌کنی؟ | الان داری چی کار می‌کنی؟ | alān dāri chi kār mikoni? | What are you doing right now? |  |
+| 17, Leila | دارم به او نامه می‌نویسم! | دارم براش نامه می‌نویسم! | dāram barāsh nāme minevisam! | I'm writing her a letter! |  |
+| 18, Tom | بله، یک بار رفته‌ام. به اصفهان و شیراز. | آره، یه بار رفتم. اصفهان و شیراز. | āre, ye bār raftam. esfahān o shirāz. | Yes, I've been once. To Isfahan and Shiraz. |  |
+| 18, Reza | تخت جمشید را دیده‌ای؟ | تخت جمشیدو دیدی؟ | takht-e jamshido didi? | Have you seen Persepolis? |  |
+| 18, Tom | بله، خیلی زیبا بود! ولی هنوز به یزد نرفته‌ام. | آره، خیلی قشنگ بود! ولی هنوز یزد نرفتم. | āre, kheyli ghashang bud! vali hanuz yazd naraftam. | Yes, it was beautiful! But I haven't been to Yazd yet. |  |
+| 18, Reza | باید بروی. یزد شهر خیلی قشنگی است. | باید بری. یزد شهر خیلی قشنگیه. | bāyad beri. yazd shahr-e kheyli ghashangiye. | You must go. Yazd is a really lovely city. |  |
+| 19, Tom | چون می‌خواهم با خانواده‌ی مریم حرف بزنم. | چون می‌خوام با خانواده‌ی مریم حرف بزنم. | chon mikhām bā khānevāde-ye maryam harf bezanam. | Because I want to talk with Maryam's family. |  |
+| 19, Aunt | آفرین! اگر به ایران بیایی، خانه‌ی ما بمان. | آفرین! اگه اومدی ایران، خونه‌ی ما بمون. | āfarin! age omadi irān, khune-ye mā bemun. | Well done! If you come to Iran, stay at our house. |  |
+| 19, Tom | خیلی لطف دارید. وقتی آمدم، حتماً به شما زنگ می‌زنم. | خیلی لطف دارین. وقتی اومدم، حتماً بهتون زنگ می‌زنم. | kheyli lotf dārin. vaghti omadam, hatman behetun zang mizanam. | That's very kind. When I come, I'll definitely ring you. |  |
+| 19, Aunt | فکر می‌کنم که فارسی‌ات خیلی خوب است! | فکر کنم فارسیت خیلی خوبه! | fekr konam fārsit kheyli khube! | I think your Persian is very good! |  |
+
 ## Dialogues
 
 Each unit has a short conversation (95 lines in all). Please check that each line is natural for the speaker (the speaker's gender matters for “you” and the verb endings). 6 lines have a specific doubt.

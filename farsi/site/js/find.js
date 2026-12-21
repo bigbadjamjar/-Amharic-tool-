@@ -33,8 +33,9 @@ function findIndex(){
   VLIST.forEach((v,i)=>add(v.am, modern(v.rom), v.en, {label: LESSONS.some(l=>l.n===v.lesson) ? `Verb · unit ${v.lesson}` : "Verb", t:"verb", i}, 1));
   Object.entries(EXTRA).forEach(([cat, words])=>words.forEach(w=>add(w[0], w[1], w[2], {label:`Extra words · ${cat}`, t:"extra", cat}, 2)));
   PR.concat(POLITE).forEach(p=>add(p.am, p.rom, p.en, {label:"Pronouns", t:"ref", tab:"pronouns"}, 2));
-  SENT.forEach(x=>add(x.am, x.rom, x.en, {label:`Unit ${x.l} sentences`, t:"lesson", n:x.l, view:"sent"}, 3));
-  DIALOGUES.forEach(d=>d.lines.forEach(x=>add(x[1], x[2], x[3], {label:`Unit ${d.l} dialogue`, t:"lesson", n:d.l, view:"dlg"}, 4)));
+  // sentences and dialogue lines: both the written and the spoken form can be searched (register.js)
+  SENT.forEach(x=>[[x.wam||x.am, x.wrom||x.rom], [x.sam, x.srom]].forEach(f=>add(f[0], f[1], x.en, {label:`Unit ${x.l} sentences`, t:"lesson", n:x.l, view:"sent"}, 3)));
+  DIALOGUES.forEach(d=>d.lines.forEach(x=>[x.w||[x[1], x[2]], x.s].forEach(f=>f&&add(f[0], f[1], x[3], {label:`Unit ${d.l} dialogue`, t:"lesson", n:d.l, view:"dlg"}, 4))));
   // grammar tables: open the first unit whose notes show the table
   Object.entries(T).forEach(([k, t])=>{
     const l = LESSONS.find(l=>(l.notes||[]).some(nt=>(nt.tables||[]).concat(nt.show||[]).includes(k)));

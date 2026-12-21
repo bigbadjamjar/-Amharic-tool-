@@ -7,6 +7,9 @@ It is the same app as the Amharic one (no build step, plain HTML and JavaScript,
 device), with its own course:
 
 - 20 units of standard written Persian, with notes on how people say things in everyday Tehran speech
+- every practice sentence and dialogue line in both everyday spoken Persian and the written language: a
+  Show switch (Spoken, Written or Both) picks which you see, and the tests follow it. The spoken forms are in
+  `site/js/data/spoken.js`
 - the alphabet: every letter with its four shapes, a sound guide and a Persian keyboard with a half-space key
 - 99 verbs in 11 tenses, sentences, a dialogue for each unit, five reading stories and 20 culture notes
 - everyday drills: telling the time, prices in tomans, and the Persian (solar) calendar with Nowruz and Yalda
