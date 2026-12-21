@@ -14,7 +14,7 @@ const ctx = vm.createContext({ console });
 const appSrc = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
 const nums = appSrc.slice(appSrc.indexOf("/* ---------- numbers"), appSrc.indexOf("const NTESTS"));
 vm.runInContext(files.map(f => fs.readFileSync(path.join(root, f), "utf8")).join("\n;\n") + "\n;" + nums +
-  "\n;globalThis.X={romOf,enForm,DIALOGUES,VLIST,VRAW,T,PARTS,LESSONS,SENT,vforms,TENSES,EXTRA,FID,CAN,NP,numWord,BVERBS,bMakeVerbSentence,bCourseSentence,bOptions,findSearch,findIndex,srsEmpty,srsAnswer,srsActivity,srsDue,srsStreak,srsForecast,srsMigrate,srsClean,srsIndex,srsKeyOf,srsCount,goalClean,goalTick,goalStreak,goalOk,gToE,eToG,etTime,EV,GLOSS,GLOSSW,glossOf,glossOfWords,glWords,glKey,STORIES,CULTURE};", ctx);
+  "\n;globalThis.X={romOf,enForm,DIALOGUES,VLIST,VRAW,T,PARTS,LESSONS,SENT,vforms,TENSES,EXTRA,FID,CAN,NP,numWord,BVERBS,bMakeVerbSentence,bCourseSentence,bOptions,findSearch,findIndex,srsEmpty,srsAnswer,srsActivity,srsDue,srsStreak,srsForecast,srsMigrate,srsClean,srsIndex,srsKeyOf,srsCount,goalClean,goalTick,goalStreak,goalOk,gToE,eToG,etTime,EV,GLOSS,GLOSSW,glossOf,glossOfWords,glWords,glKey,STORIES,CULTURE,SPOKEN,regSet,regW,bAnyPool,lsItems:typeof lsItems!=='undefined'?lsItems:null};", ctx);
 const X = ctx.X;
 
 let fails = 0, passes = 0;
@@ -50,6 +50,32 @@ for (const d of X.DIALOGUES) {
     ok(!/[A-Za-z]/.test(am), `dialogue ${d.l}: Latin letters in the Persian ${am}`);
   }
   ok(d.lines.some(x => x[0] === "A") && d.lines.some(x => x[0] === "B"), `dialogue ${d.l}: both speakers need lines`);
+}
+
+// --- spoken forms (data/spoken.js, js/register.js): one for every sentence and dialogue line, readable as JSON by tools/make_audio.py
+{
+  const ssrc = fs.readFileSync(path.join(root, "js/data/spoken.js"), "utf8");
+  let sj = null; try { sj = JSON.parse(ssrc.slice(ssrc.indexOf("= {") + 2, ssrc.lastIndexOf("}") + 1)); } catch (e) { ok(false, `spoken.js is not strict JSON: ${e.message}`); }
+  ok(sj && Object.keys(sj).length === Object.keys(X.SPOKEN).length, "spoken.js: JSON read and script disagree");
+  const written = X.SENT.map(x => x.wam).concat(X.DIALOGUES.flatMap(d => d.lines.map(l => l.w[0])));
+  for (const w of written) ok(X.SPOKEN[w], `no spoken form for "${w}" (add it to data/spoken.js)`);
+  const known = new Set(written);
+  for (const [k, v] of Object.entries(X.SPOKEN)) {
+    ok(known.has(k), `spoken.js: "${k}" is not a course sentence or dialogue line (was the written form changed?)`);
+    ok(Array.isArray(v) && v.length === 3 && v[0] && v[1] && v[2] && !/[A-Za-z]/.test(v[0]), `spoken.js: bad entry for "${k}"`);
+    ok(v[2].split("|").length === X.glWords(v[0]).length, `spoken.js: word by word for "${v[0]}" needs ${X.glWords(v[0]).length} meanings`);
+    ok(X.glWords(v[0]).length < 2 || X.glossOf(v[0]), `spoken.js: no word-by-word line for "${v[0]}"`);
+    ok(v[1].split(/\s+/).length === v[0].split(/\s+/).length, `spoken.js: transcription of "${v[0]}" should have one word per Persian word`);
+  }
+  // the switch: tests use spoken forms for Spoken and Both, written for Written; progress keys stay written
+  const s0 = X.SENT.find(x => x.sam !== x.wam), d0 = X.DIALOGUES[0].lines.find(l => l.s[0] !== l.w[0]);
+  X.regSet("both");    ok(s0.am === s0.sam && d0[1] === d0.s[0] && d0[2] === d0.s[1], "switch Both: tests should use the spoken form");
+  X.regSet("written"); ok(s0.am === s0.wam && s0.rom === s0.wrom && d0[1] === d0.w[0], "switch Written: tests should use the written form");
+  X.regSet("spoken");  ok(s0.am === s0.sam && X.regW(s0) === s0.wam, "switch Spoken: progress key should stay the written form");
+  ok(X.bAnyPool().some(t => t.am === "می‌خوام"), "switch Spoken: builder word pool should hold spoken words");
+  ok(X.findSearch && X.findIndex().some(e => e.am === s0.sam) && X.findIndex().some(e => e.am === s0.wam), "search should find both the spoken and the written form");
+  X.regSet("x");       ok(s0.am === s0.sam, "an unknown setting falls back to Both");
+  X.regSet("written");  // the rest of the checks expect the written forms
 }
 
 // --- every verb conjugates in every tense, 6 persons each

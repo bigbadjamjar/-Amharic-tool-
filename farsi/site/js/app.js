@@ -242,6 +242,7 @@ function applyData(d){
   S.ans=ANS_HOW.some(x=>x[0]===d.answer)?d.answer:"tap";
   sayRate=SAY_RATES.includes(+d.rate)?+d.rate:1;
   S.ls=Object.assign({},LS_DEF,d.listen&&typeof d.listen==="object"?d.listen:{});
+  regSet(d.reg);   // spoken / written / both (register.js)
   S.bs=JSON.parse(BS_DEF); if(d.builder&&typeof d.builder==="object") Object.assign(S.bs,d.builder);
   S.srs=d.srs?srsClean(d.srs):srsMigrate(d);   // spaced repetition (srs.js); profiles from before it get a starting point
   S.gm=gmClean(d.games); gmStop();
@@ -250,7 +251,7 @@ function applyData(d){
   S.schemePicked=schemeOk(d.scheme); S.scheme=S.schemePicked?d.scheme:schemeDevice.get();
   S.quiz=null; S.lesson=null; S.fc.key="";
 }
-const profileData=()=>({best:S.best,rom:S.rom,gloss:S.gloss,miss:S.miss,upto:S.upto,day:S.day,kbhints:S.kb.hints,rate:sayRate,builder:S.bs,listen:S.ls,srs:S.srs,goal:S.goal,games:S.gm,answer:S.ans,...(S.schemePicked?{scheme:S.scheme}:{})});
+const profileData=()=>({best:S.best,rom:S.rom,gloss:S.gloss,miss:S.miss,upto:S.upto,day:S.day,kbhints:S.kb.hints,rate:sayRate,builder:S.bs,listen:S.ls,srs:S.srs,goal:S.goal,games:S.gm,answer:S.ans,reg:REG,...(S.schemePicked?{scheme:S.scheme}:{})});
 const save=()=>{ if(!PROF.cur()) PROF.add("Learner"); PROF.save(profileData()); cloudTouch(); };   // cloudTouch: cloud.js sends it to the account, if signed in
 const keep=()=>{ if(PROF.cur()) save(); };   // before switching profile: store the current one, if there is one
 applyData(PROF.load());
@@ -283,6 +284,11 @@ function partsHTML(p){
 // gl: these are sentences or phrases, so each gets its word-by-word line when that switch is on (gloss.js)
 function wordList(words,gl){
   return `<div class="tbl canrec wl2">`+words.map(w=>`<div class="row vrow"><span class="form">${A(w[0],w[1])}</span><span class="en">${esc(w[2])}</span>${gl?glossHTML(w[0],w[1]):""}</div>`).join("")+`</div>`;
+}
+// Course sentences, spoken and/or written as the Show switch says (register.js), each with its word-by-word line
+function sentList(xs){
+  return `<div class="tbl canrec wl2">`+xs.map(x=>{ const sp=[x.sam,x.srom], w=[x.wam,x.wrom], m=regMain(sp,w);
+    return `<div class="row vrow"><span class="form">${regLines(sp,w)}</span><span class="en">${esc(x.en)}</span>${glossHTML(m[0],m[1])}</div>`; }).join("")+`</div>`;
 }
 function flashHTML(words,key){
   const F=S.fc;
@@ -332,7 +338,7 @@ function renderLesson(l){
   }else if(S.lview==="words"){
     h+=wordList(l.vocab);
   }else if(S.lview==="sent"&&sentOf([l.n]).length){
-    h+=`<div class="glbar"><p class="lead">Short sentences made from the words and grammar up to this unit.</p>${glossBtn()}</div>`+wordList(sentOf([l.n]).map(x=>[x.am,x.rom,x.en]),true);
+    h+=`<div class="glbar"><p class="lead">Short sentences made from the words and grammar up to this unit.</p>${glossBtn()}</div>${regBar()}`+sentList(sentOf([l.n]));
   }else if(S.lview==="dlg"&&DMAP[l.n]){
     h+=dialogueHTML(l);
   }else h+=flashHTML(l.vocab,"L"+l.n);
@@ -526,13 +532,13 @@ function qOrder(pool,kind,x0){
   if(x0&&sWords(x0).length<3) return qSentMean(pool,kind,x0);
   const x=x0||pick(long), w=sWords(x), rw=x.rom.replace(/[?!.,;:"“”()…]/g,"").split(/\s+/).filter(Boolean);
   const t=orderTiles(w.map((am,j)=>({am,rom:rw.length===w.length?rw[j]:""})));
-  return {type:"order",kind:kind||"Build the sentence",big:x.en,sub:"Tap the words in the right order",answer:w.join(" "),rom:x.rom,tiles:t.tiles,tileRom:t.tileRom,srs:"s:"+x.am};
+  return {type:"order",kind:kind||"Build the sentence",big:x.en,sub:"Tap the words in the right order",answer:w.join(" "),rom:x.rom,tiles:t.tiles,tileRom:t.tileRom,srs:"s:"+regW(x)};
 }
 function qSentMean(pool,kind,x0){
   const x=x0||pick(pool), rest=SENT.filter(y=>y.am!==x.am&&y.en!==x.en), near=rest.filter(y=>Math.abs(y.l-x.l)<=6);
   const others=near.length>=6?near:rest;
-  if(ri(2)) return tag(mk(kind||"Sentences",x.am,true,"What does this mean?",{l:x.en},others.map(y=>({l:y.en})),false),"s:"+x.am);
-  return tag(mk(kind||"Sentences",x.en,false,"Choose the Persian",{l:x.am,r:x.rom},others.map(y=>({l:y.am,r:y.rom})),true),"s:"+x.am);
+  if(ri(2)) return tag(mk(kind||"Sentences",x.am,true,"What does this mean?",{l:x.en},others.map(y=>({l:y.en})),false),"s:"+regW(x));
+  return tag(mk(kind||"Sentences",x.en,false,"Choose the Persian",{l:x.am,r:x.rom},others.map(y=>({l:y.am,r:y.rom})),true),"s:"+regW(x));
 }
 // shuffle the words of a sentence into tiles (never left in the right order), each with its transcription
 function orderTiles(words){
@@ -558,7 +564,7 @@ function qBuild(x,kind){
   return {type:"slot",kind,big:x.en,sub:"Choose each word in turn",words:x.words,answer:x.words.map(w=>w.am).join(" "),rom:x.words.map(w=>w.rom).join(" ")};
 }
 function qBuildVerb(upto){ for(let g=0;g<40;g++){const x=bMakeVerbSentence(upto||S.bs.upto,S.bs.tenses); if(x) return qBuild(x,"Build it · verbs");} return qOrder(SENT); }
-function qBuildCourse(pool,kind){ const ok=pool.filter(s=>bTokens(s).length>=2); if(!ok.length) return qSentMean(pool,kind); const x=pick(ok); return tag(qBuild(bCourseSentence(x),kind||"Build it · course"),"s:"+x.am); }
+function qBuildCourse(pool,kind){ const ok=pool.filter(s=>bTokens(s).length>=2); if(!ok.length) return qSentMean(pool,kind); const x=pick(ok); return tag(qBuild(bCourseSentence(x),kind||"Build it · course"),"s:"+regW(x)); }
 const qSent = (ns,kind) => ri(2)?qOrder(sentOf(ns),kind):qSentMean(sentOf(ns),kind);
 /* every answer: moves its item between review boxes (srs.js), counts towards today's streak,
    and wrong answers also go on the mistakes list until answered right three times */
@@ -574,7 +580,7 @@ function record(q,ok){
 function srsQuestion(k){
   const ix=srsIndex(), am=k.slice(2);
   if(k[0]==="l"){
-    const x=lsItems(0,"both").find(y=>y.am===am);
+    const x=lsItems(0,"both").find(y=>(y.wam||y.am)===am);
     const q=x&&(ri(2)?qListenMean(0,"both",x):qListenWord(0,"both",x));
     return q?tag(q,k):srsQuestion((ix["w:"+am]?"w:":"s:")+am);
   }
@@ -691,7 +697,7 @@ const TSECS = [
   ["fidel","<span class=\"am nosay\">الف</span>","Alphabet","Read and type the letters of the alphabet, then whole words.",()=>3,()=>tStack(["fid-rec","fid-type","fid-words"])],
   ["units","📘","Units","A test for each course unit, the review units, and one across the whole course.",()=>LESSONS.length+1,()=>tStack(LESSONS.map(l=>(l.review?"R":"L")+l.n).concat("Lall"))],
   ["num","🔢","Numbers","Number words and the Persian digits, both ways round.",()=>NTESTS.length,()=>tStack(NTESTS)],
-  ["sent","🧩","Sentences","Build Persian sentences word by word, or pick what a sentence means.",()=>3,()=>bsIntro()+tStack(["build-course","build-verbs","sent-mean"])+bsHTML(true)],
+  ["sent","🧩","Sentences","Build Persian sentences word by word, or pick what a sentence means.",()=>3,()=>bsIntro()+`<div class="regbar"><span class="count">Course sentences</span>${regTestMini()}</div>`+tStack(["build-course","build-verbs","sent-mean"])+bsHTML(true)],
   ["dlg","💬","Dialogues","Hear one side of a short conversation and answer as the other person.",()=>DIALOGUES.length,()=>noH3(dgMenu())],
   ["general","📋","General practice","Pronouns, verbs, verb forms, extra words, and everything mixed.",()=>5,()=>tStack(["pronouns","verbs","verbs-type","extra","mixed"])],
   ["everyday","🕒","Everyday Persian","Tests on telling the time, prices in tomans, and dates in the Persian calendar.",()=>Object.keys(DR_TESTS).length,()=>drMenu()],
@@ -972,6 +978,7 @@ document.addEventListener("click",e=>{
   if(a==="say-slow"){playAm(v,lsSlow());return;}
   if(a==="rom"){S.rom=!S.rom;save();}
   else if(a==="gloss"){S.gloss=!S.gloss;save();}
+  else if(a==="reg"){ if(typeof DG!=="undefined"&&DG.n) dgReset(DG.n,true); regSet(v); save(); }   // spoken / written / both (register.js)
   else if(a==="rate"){sayRate=SAY_RATES[(SAY_RATES.indexOf(sayRate)+1)%SAY_RATES.length];save();}
   else if(a==="fn"){S.mode=v;top=true;}
   else if(a==="learn"){ S.lesson=null; S.mode=v==="culture"?"eth":v==="fidel"?(S.fnLast||"fidel"):"course"; if(v==="stories") rdOpen("stories",null,"list"); top=true; }

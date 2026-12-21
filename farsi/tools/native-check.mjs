@@ -7,9 +7,9 @@ import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ctx = vm.createContext({});
-vm.runInContext(["course.js", "sentences.js", "dialogues.js", "stories.js", "culture.js"].map(f => fs.readFileSync(path.join(root, "site/js/data", f), "utf8")).join("\n;\n") +
-  ";globalThis.X={LESSONS,SENT,DIALOGUES,STORIES,CULTURE};", ctx);
-const { LESSONS, SENT, DIALOGUES, STORIES, CULTURE } = ctx.X;
+vm.runInContext(["course.js", "sentences.js", "dialogues.js", "stories.js", "culture.js", "spoken.js"].map(f => fs.readFileSync(path.join(root, "site/js/data", f), "utf8")).join("\n;\n") +
+  ";globalThis.X={LESSONS,SENT,DIALOGUES,STORIES,CULTURE,SPOKEN};", ctx);
+const { LESSONS, SENT, DIALOGUES, STORIES, CULTURE, SPOKEN } = ctx.X;
 const title = n => LESSONS.find(l => l.n === n).title;
 const row = s => `| ${s.l} | ${s.am} | ${s.rom} | ${s.en} | ${s.check || ""} |  |`;
 const head = "| Unit | Persian | Transcription | English | Why it's flagged | OK? / correction |\n|---|---|---|---|---|---|";
@@ -21,6 +21,17 @@ let md = `# Sentences for a native speaker to check\n\n` +
 for (const l of LESSONS.filter(l => !l.review)) {
   const ss = rest.filter(s => s.l === l.n);
   if (ss.length) md += `\n### ${l.n}. ${title(l.n)}\n\n${head}\n${ss.map(row).join("\n")}\n`;
+}
+// Spoken forms (data/spoken.js): how each sentence and dialogue line is said in everyday speech.
+{
+  const sp = Object.entries(SPOKEN).filter(([w, v]) => v[0] !== w);
+  const where = w => { const s = SENT.find(x => x.am === w); if (s) return `${s.l}`; const d = DIALOGUES.find(d => d.lines.some(l => l[1] === w)); const l = d.lines.find(l => l[1] === w); return `${d.l}, ${d.who[l[0]].name}`; };
+  const en = w => (SENT.find(x => x.am === w) || {}).en || DIALOGUES.flatMap(d => d.lines).find(l => l[1] === w)[3];
+  md += `\n## Spoken (everyday) forms\n\nThe app can show every sentence and dialogue line as it is written, as it is said in everyday Tehran speech, or both. ` +
+    `These ${sp.length} spoken forms were written for the app and have not been checked. Please check that each is how people really say it, ` +
+    `and that the informal spelling is one people would recognise. (The other ${Object.keys(SPOKEN).length - sp.length} are said just as they are written.)\n\n` +
+    `| Unit | Written | Spoken | Transcription | English | OK? / correction |\n|---|---|---|---|---|---|\n` +
+    sp.map(([w, v]) => `| ${where(w)} | ${w} | ${v[0]} | ${v[1]} | ${en(w)} |  |`).join("\n") + "\n";
 }
 // Dialogues: the flagged lines go with the other doubts, then each conversation in full.
 const dl = DIALOGUES.flatMap(d => d.lines.map(([sp, am, rom, en, check]) => ({ d, who: d.who[sp], am, rom, en, check })));
@@ -77,4 +88,4 @@ for (const c of CULTURE) {
 }
 fs.mkdirSync(path.join(root, "docs"), { recursive: true });
 fs.writeFileSync(path.join(root, "docs/native-check.md"), md);
-console.log(`docs/native-check.md: ${SENT.length} sentences, ${flagged.length} flagged; ${dl.length} dialogue lines, ${dflag.length} flagged; ${sl.length} story lines, ${sflag.length} flagged; ${cn} culture phrases`);
+console.log(`docs/native-check.md: ${Object.keys(SPOKEN).length} spoken forms; ${SENT.length} sentences, ${flagged.length} flagged; ${dl.length} dialogue lines, ${dflag.length} flagged; ${sl.length} story lines, ${sflag.length} flagged; ${cn} culture phrases`);

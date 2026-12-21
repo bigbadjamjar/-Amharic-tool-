@@ -14,6 +14,8 @@ const glWords = s => String(s).normalize("NFC").split(/\s+/).filter(w => glClean
 const GL_MAP = (() => {
   const m = {};
   for (const k in GLOSS) m[glKey(k)] = GLOSS[k].split("|").map(x => x.trim());
+  // spoken forms of the course sentences and dialogues (data/spoken.js) bring their own
+  if (typeof SPOKEN !== "undefined") for (const k in SPOKEN) { const g = glKey(SPOKEN[k][0]); if (!m[g] && SPOKEN[k][2]) m[g] = SPOKEN[k][2].split("|").map(x => x.trim()); }
   return m;
 })();
 

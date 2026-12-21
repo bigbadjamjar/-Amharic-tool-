@@ -15,6 +15,8 @@ Clips are saved to site/audio/clips/<the Persian>.mp3 and the manifest is rebuil
 Both Persian voices are used in every run, so there is nothing to choose:
   - clips/      the female voice (Dilara): all words, sentences, letters, and the women's dialogue lines
   - clips/m/    the male voice (Farid): the men's dialogue lines (site/js/data/dialogues.js)
+Every course sentence and dialogue line is made twice: as written, and in its everyday spoken form
+(site/js/data/spoken.js), each in the speaker's voice.
 With --male-copies, every phrase also gets a male-voice copy in clips/m/ (for a voice switch later).
 Clips this script made are listed in site/audio/generated.json with the exact text spoken.
 If that text changes in the app (say, a comma is added), the clip is remade. Clips you made
@@ -48,7 +50,7 @@ MARK = re.compile(r"[\u064B-\u0652\u0670\u200c]")   # a lone vowel mark or half-
 def phrases_from_data(course_only: bool = False) -> list:
     """Every quoted string in the data files that is Persian only (no Latin letters)."""
     files = sorted((SITE / "js" / "data").glob("*.js"), key=lambda f: (ORDER.index(f.name) if f.name in ORDER else 99, f.name))
-    files = [f for f in files if f.name not in ("alphabet.js", "dialogues.js")]  # letters and dialogues are read below
+    files = [f for f in files if f.name not in ("alphabet.js", "dialogues.js", "spoken.js")]  # letters, dialogues and spoken forms are read below
     if course_only:
         files = [f for f in files if f.name in COURSE_FILES]
     found = []
@@ -97,6 +99,21 @@ def dialogue_lines() -> list:
     text = (SITE / "js" / "data" / "dialogues.js").read_text(encoding="utf-8")
     data = json.loads(text[text.index("= [") + 2: text.rindex("]") + 1])
     return [(line[1], d["who"][line[0]]["g"]) for d in data for line in d["lines"]]
+
+
+def spoken_lines() -> list:
+    """(spoken Persian, "f" or "m") for the everyday spoken form of every sentence and dialogue line
+    (spoken.js). A man's dialogue line gets the male voice; sentences and women's lines the female voice."""
+    text = (SITE / "js" / "data" / "spoken.js").read_text(encoding="utf-8")
+    data = json.loads(text[text.index("= {") + 2: text.rindex("}") + 1])
+    gender = {}
+    for t, g in dialogue_lines():
+        gender.setdefault(t, set()).add(g)
+    out = []
+    for written, v in data.items():
+        for g in sorted(gender.get(written, {"f"})):
+            out.append((v[0], g))
+    return out
 
 
 PUNCT_COUNT = re.compile(r"[؟،؛?!.,;:]")
@@ -183,7 +200,7 @@ def main() -> None:
     elif a.verbs:
         wanted = code_phrases(verbs_only=True)
     else:
-        dl = dialogue_lines()
+        dl = dialogue_lines() + spoken_lines()
         wanted = phrases_from_data(a.course_only) + [t for t, g in dl if g == "f"] + code_phrases(a.course_only) + ([] if a.course_only else alphabet_items())
         male = [t for t, g in dl if g == "m"]
     if a.male_copies:

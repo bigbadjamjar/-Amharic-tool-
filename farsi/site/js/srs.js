@@ -69,7 +69,7 @@ function srsIndex(){
   if(SRS_IX) return SRS_IX;
   const ix = {}, add = (k, kind, unit, x) => { if(!ix[k]) ix[k]={kind, unit, x}; };
   LESSONS.filter(l=>!l.review).forEach(l=>(l.vocab||[]).forEach(w=>add("w:"+w[0], "word", l.n, w)));
-  SENT.forEach(x=>add("s:"+x.am, "sent", x.l, x));
+  SENT.forEach(x=>add("s:"+(x.wam||x.am), "sent", x.l, x));   // always the written form (register.js)
   Object.keys(EXTRA).forEach(c=>EXTRA[c].forEach(w=>add("w:"+w[0], "extra", 0, w)));
   VLIST.forEach(v=>add("v:"+v.am, "verb", v.lesson<99?v.lesson:0, v));
   FID.filter(f=>f.snd).forEach(f=>add("f:"+f.ch, "letter", 0, f));
