@@ -352,8 +352,8 @@ const fAll = () => FID;
 function fidelChart(){
   const p=FID.find(f=>f.ch===S.pick)||FID[1];
   const forms=letterForms(p);
-  let h=`<p class="lead">Persian is written right to left, in 32 letters. Most letters join the next one and change shape a little with their place in the word. Short vowels are usually not written. Tap a letter to see its shapes and an example word.</p>
-   <div class="peek"><span class="am nosay"><span class="pkch">${p.ch}</span></span><div class="pktxt"><b>${esc(p.snd)}</b><small>${esc(p.nameRom)} <span class="am nosay">${esc(p.name)}</span></small><small>${p.join?"joins both ways":"doesn't join the next letter"}</small></div>${sayBtn(p.ex[0],"pk")||`<span class="say pk pkgap" aria-hidden="true"></span>`}</div>
+  let h=`<p class="lead">Persian is written right to left, in 32 letters. Most letters join the next one and change shape a little with their place in the word. Short vowels are usually not written. Tap a letter to hear its name and see its shapes. Press ▶ beside the example to hear the letter in a word.</p>
+   <div class="peek"><span class="am nosay"><span class="pkch">${p.ch}</span></span><div class="pktxt"><b>${esc(p.snd)}</b><small>${esc(p.nameRom)} <span class="am nosay">${esc(p.name)}</span></small><small>${p.join?"joins both ways":"doesn't join the next letter"}</small></div>${sayBtn(p.say,"pk")||`<span class="say pk pkgap" aria-hidden="true"></span>`}</div>
    <div class="lforms">${forms.map((x,i)=>`<div><span class="am nosay">${x}</span><small>${FORM_NAMES[i]}</small></div>`).join("")}</div>
    <p class="lex">Example: ${A(p.ex[0],p.ex[1])} <span class="en">${esc(p.ex[2])}</span></p>${p.note?`<p class="count">${esc(p.note)}</p>`:""}
    <div class="lgrid">${FID.map(f=>`<button data-act="pick" data-v="${f.ch}" aria-pressed="${f.ch===p.ch}"><span class="am nosay">${f.ch}</span><small>${esc(f.snd)}</small></button>`).join("")}</div>
@@ -1010,7 +1010,7 @@ document.addEventListener("click",e=>{
   else if(a==="lesson-go"){S.mode="course";S.lesson=+v;S.lview="notes";top=true;}
   else if(a==="lview"){S.lview=v;}
   else if(a==="ftab"){S.ftab=v;top=true;}
-  else if(a==="pick"){S.pick=v; const f=FID.find(x=>x.ch===v); if(f) playAm(f.ex[0]);}   // shows the letter up close and plays its example word
+  else if(a==="pick"){S.pick=v; const f=FID.find(x=>x.ch===v); if(f) playAm(f.say);}   // shows the letter up close and says its name; its example word has its own ▶
   else if(a==="rtab"){S.rtab=v;top=true;}
   else if(a==="cat"){S.cat=v;}
   else if(a==="eview"){S.eview=v;}
