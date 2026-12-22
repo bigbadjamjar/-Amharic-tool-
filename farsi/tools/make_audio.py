@@ -122,11 +122,14 @@ GENERATED = AUDIO / "generated.json"
 
 # A letter said on its own is sent as its name, written so the voice reads it as a word
 # (به is read "be", the name of ب). The clip is still filed under the letter itself.
+# و is the exception: on its own it is the word "and", so it is sent with its vowel, وَ (va). The letter's
+# name is the clip واو (say: in alphabet.js).
 LETTER_NAME = {
+    "و": "وَ",
     "ا": "الف", "ب": "به", "پ": "په", "ت": "ته", "ث": "ثه", "ج": "جیم", "چ": "چه", "ح": "حه",
     "خ": "خه", "د": "دال", "ذ": "ذال", "ر": "ره", "ز": "زه", "ژ": "ژه", "س": "سین", "ش": "شین",
     "ص": "صاد", "ض": "ضاد", "ط": "طا", "ظ": "ظا", "ع": "عین", "غ": "غین", "ف": "فه", "ق": "قاف",
-    "ک": "کاف", "گ": "گاف", "ل": "لام", "م": "میم", "ن": "نون", "و": "واو", "ه": "هه", "ی": "یه",
+    "ک": "کاف", "گ": "گاف", "ل": "لام", "م": "میم", "ن": "نون", "ه": "هه", "ی": "یه",
 }
 
 
@@ -155,9 +158,9 @@ def save_generated(clips: dict) -> None:
 
 
 def alphabet_items() -> list:
-    """Every letter of the alphabet (said by its name) and each letter's example word, from alphabet.js."""
+    """Every letter of the alphabet (said by its name), any name filed separately (say:) and each letter's example word, from alphabet.js."""
     text = (SITE / "js" / "data" / "alphabet.js").read_text(encoding="utf-8")
-    return re.findall(r'\{ch:"(.)"', text) + re.findall(r'ex:\["([^"]+)"', text)
+    return re.findall(r'\{ch:"(.)"', text) + re.findall(r'\bsay:"([^"]+)"', text) + re.findall(r'ex:\["([^"]+)"', text)
 
 
 async def make(text: str, voice: str, rate: str, male: bool = False) -> None:

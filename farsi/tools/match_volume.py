@@ -23,11 +23,11 @@ from audio_common import AUDIO
 from audio_manifest import write_manifest
 
 CLIPS = AUDIO / "clips"
-# Speech loudness of the short generated words (one- to three-letter clips, measured 2026-11-23):
-# median -18.6, most between -20 and -16. A touch under that, as single syllables sound louder.
-TARGET = -19.0
+# Speech loudness of the short generated Persian words (two- to four-letter clips, measured 2026-12-21):
+# median -20.0, most between -22.6 and -17.1.
+TARGET = -20.0
 PEAK_LIMIT = -3.0   # never boost a quiet clip so far that its loudest point gets near clipping
-TOLERANCE = 0.5     # clips already this close to the target are left alone
+TOLERANCE = 1.0     # clips already this close to the target are left alone
 
 
 def speech_level(path) -> tuple[float, float]:

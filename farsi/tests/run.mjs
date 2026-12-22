@@ -337,6 +337,16 @@ for (const s of X.SENT) checkSlots(X.bCourseSentence(s), `course "${s.am}"`);
   ok(A.clipFor("سلام", "m") === "clips/m/سلام.mp3" && A.clipFor("سلام") === "clips/سلام.mp3", "each voice prefers its own clip");
   ok(!A.canSay("آب"), "no clip: no button");
 }
+// --- audio: و is both a letter (vāv) and the word "and" (va), so each has its own clip
+{
+  const W = {}; vm.runInContext(fs.readFileSync(path.join(root, "audio/manifest.js"), "utf8"), vm.createContext({ window: W }));
+  const actx = vm.createContext({}); vm.runInContext(fs.readFileSync(path.join(root, "js/data/alphabet.js"), "utf8") + "\n;globalThis.A={FID,letterSay};", actx);
+  const { FID, letterSay } = actx.A;
+  ok(letterSay("و") === "واو" && letterSay("ب") === "ب", "letterSay: و says its name, other letters use their own clip");
+  FID.forEach(f => ok(W.AUDIO_FILES[f.say], "letter " + f.ch + " has a clip of its name"));
+  ok(W.AUDIO_FILES["و"], "the word و (and) has a clip");
+}
+
 // --- audio: a replaced clip gets a new address, so a phone's saved old copy is not played
 {
   const actx = vm.createContext({ window: {} });

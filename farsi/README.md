@@ -32,4 +32,10 @@ Actions › **Make Farsi audio clips** › Run workflow. Start with "course word
 "letters of the alphabet"; "everything" adds every verb-table form (about 7,000 clips in all).
 To run it yourself: `pip install edge-tts`, then `python3 farsi/tools/make_audio.py --course-only`.
 
+If you run the workflow on a pull request's branch instead of main, GitHub holds that pull request's tests for
+approval, because the workflow made the last commit. Push any further change of your own to start them.
+
+The 32 letter names (`ا.mp3` to `ی.mp3`; the letter و is `واو.mp3`, as `و.mp3` is the word "and") were made by hand on ttsfree.com and matched in volume to the other
+clips. They are not in `generated.json`, so the workflow never replaces them.
+
 None of the Persian has been checked by a native speaker yet.

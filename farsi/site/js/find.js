@@ -70,7 +70,7 @@ function findSearch(raw, max){
     findIndex().forEach(e=>{ const s = findScore(e.na, q); if(s){ scored.push([s, e]); seen.add(e.na); } });
     // verb forms: whole-word or start matches only, and not ones already found above
     findForms().forEach(e=>{ if(seen.has(e.na)) return; const s = findScore(e.na, q); if(s>=60){ scored.push([s-15, e]); seen.add(e.na); } });
-    FID.forEach(f=>{ if(normAm(f.ch)===q) scored.push([110, {am:f.ch, rom:f.snd, en:"Letter "+f.nameRom, places:[{label:"Alphabet", t:"fidel", ch:f.ch}], rank:0}]); });
+    FID.forEach(f=>{ if(normAm(f.ch)===q) scored.push([110, {am:f.ch, say:f.say, rom:f.snd, en:"Letter "+f.nameRom, places:[{label:"Alphabet", t:"fidel", ch:f.ch}], rank:0}]); });
   }else{
     const qe = normEn(q0), qr = normRom(q0);
     if(qe) findIndex().forEach(e=>{ const s = Math.max(findScore(e.ne, qe), findScore(e.nr, qr)-5); if(s) scored.push([s, e]); });
@@ -78,7 +78,7 @@ function findSearch(raw, max){
     if(/^\d{1,4}$/.test(q0.replace(/,/g,"")) && typeof numWord==="function"){ const n = +q0.replace(/,/g,"");
       if(n>=1 && n<=9999){ const w = numWord(n); scored.push([120, {am:w[0], rom:w[1], en:n.toLocaleString("en")+" · "+numSym(n), places:[{label:"Numbers", t:"num", n}], rank:0}]); } }
     // a letter's name, e.g. "be" or "jim"
-    if(/^[a-z'āā -]{2,12}$/.test(q0.toLowerCase())) FID.forEach(f=>{ if(normRom(f.nameRom)===qr) scored.push([90, {am:f.ch, rom:f.nameRom, en:"Letter, sound "+f.snd, places:[{label:"Alphabet", t:"fidel", ch:f.ch}], rank:0}]); });
+    if(/^[a-z'āā -]{2,12}$/.test(q0.toLowerCase())) FID.forEach(f=>{ if(normRom(f.nameRom)===qr) scored.push([90, {am:f.ch, say:f.say, rom:f.nameRom, en:"Letter, sound "+f.snd, places:[{label:"Alphabet", t:"fidel", ch:f.ch}], rank:0}]); });
   }
   scored.sort((a,b)=>b[0]-a[0] || a[1].rank-b[1].rank || a[1].am.length-b[1].am.length);
   return {hits:scored.slice(0,max).map(x=>x[1]), total:scored.length};
@@ -95,7 +95,7 @@ function findResultsHTML(){
   FIND_LAST = hits;
   if(!hits.length) return `<p class="count">Nothing found for “${esc(q)}”. Try fewer letters, or the English.</p>`;
   return `<p class="count">${total>hits.length?`Showing ${hits.length} of ${total}. Type more to narrow it down.`:`${total} found`}</p>
-    <div class="tbl canrec findlist">`+hits.map((e,j)=>`<div class="row frow"><div class="form">${A(e.am,e.rom)}<span class="fen">${esc(e.en)}</span>
+    <div class="tbl canrec findlist">`+hits.map((e,j)=>`<div class="row frow"><div class="form">${A(e.am,e.rom,e.say)}<span class="fen">${esc(e.en)}</span>
       <span class="fplaces">${e.places.slice(0,4).map((p,k)=>`<button class="link" data-act="find-go" data-v="${j}.${k}">${esc(p.label)}</button>`).join("")}${e.places.length>4?`<span class="count">+${e.places.length-4} more</span>`:""}</span></div></div>`).join("")+`</div>`;
 }
 function renderFind(){

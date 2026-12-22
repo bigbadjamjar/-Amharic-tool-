@@ -4,6 +4,8 @@
    FID: one entry per letter.
      ch: the letter · name/nameRom: its name · snd: the sound, as the transcription writes it
      join: false for the seven that don't join forwards
+     say: the clip that says the letter's name, when it isn't filed under the letter itself. Only و needs it:
+       و is also the word "and" (va), so the clip و is that word and the letter's name is the clip واو
      ex: an example word [Persian, transcription, English]
      group: letters that share a shape (dots apart) have the same group number, for the chart and for
        picking look-alike wrong answers
@@ -38,11 +40,13 @@ const FID = [
  {ch:"ل",name:"لام",nameRom:"lām",snd:"l",group:12,ex:["لطفاً","lotfan","please"]},
  {ch:"م",name:"میم",nameRom:"mim",snd:"m",group:13,ex:["مادر","mādar","mother"]},
  {ch:"ن",name:"نون",nameRom:"nun",snd:"n",group:14,ex:["نان","nān","bread"]},
- {ch:"و",name:"واو",nameRom:"vāv",snd:"v",join:false,group:15,ex:["وقت","vaqt","time"],note:"v as a consonant; also the long vowel u (خوب khub) and sometimes o (تو to). After خ it is often silent: خواهر khāhar."},
+ {ch:"و",say:"واو",name:"واو",nameRom:"vāv",snd:"v",join:false,group:15,ex:["وقت","vaqt","time"],note:"v as a consonant; also the long vowel u (خوب khub) and sometimes o (تو to). After خ it is often silent: خواهر khāhar."},
  {ch:"ه",name:"ه",nameRom:"he-ye do-cheshm",snd:"h",group:16,ex:["هفت","haft","seven"],note:"h, but at the end of a word usually the vowel e: خانه khāne. Its name means “two-eyed h”, from its middle shape ـهـ."},
  {ch:"ی",name:"ی",nameRom:"ye",snd:"y",group:17,ex:["یک","yek","one"],note:"y as a consonant, and the long vowel i (سیب sib). At the end of a word it has no dots: ی."}
 ];
-FID.forEach((f,i)=>{ if(f.join===undefined) f.join=true; f.key=i; });
+FID.forEach((f,i)=>{ if(f.join===undefined) f.join=true; if(!f.say) f.say=f.ch; f.key=i; });
+// What to play for a letter on its own (its name).
+const letterSay = ch => { const f = FID.find(x=>x.ch===ch); return f ? f.say : ch; };
 
 // The four shapes of a letter: on its own, at the end, in the middle, at the start of a word.
 // A letter that doesn't join forwards has only two (its middle shape is its end shape).

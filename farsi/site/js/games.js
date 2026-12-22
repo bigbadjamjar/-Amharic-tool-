@@ -33,6 +33,7 @@ function gmItems(src){
 const gmSrcName = () => (GM_SRC.find(x => x[0] === S.gm.src) || GM_SRC[0])[1] + (S.gm.src === "words" && S.gm.upto ? ", units 1 to " + S.gm.upto : "");
 const gmFmt = s => s >= 60 ? Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") : s + "s";
 const gmSay = a => { if(clipFor(a)) playAm(a); };
+const gmSayItem = a => gmSay(S.gm.src === "letters" ? letterSay(a) : a);   // a letter says its name
 
 /* ----- 1. matching pairs ----- */
 function gmPairsStart(){
@@ -51,7 +52,7 @@ function gmPairsTap(v){
   const g = G; if(g.t1 || g.lock) return;
   if(g.style === "memory"){
     const i = +v, c = g.cards[i]; if(g.done.has(c.p) || g.open.includes(i)) return;
-    g.open.push(i); if(c.side === "a") gmSay(c.t);
+    g.open.push(i); if(c.side === "a") gmSayItem(c.t);
     if(g.open.length < 2) return;
     const [x, y] = g.open.map(k => g.cards[k]);
     if(x.p === y.p && x.side !== y.side){ g.done.add(x.p); g.open = []; }
@@ -59,7 +60,7 @@ function gmPairsTap(v){
   } else {
     // face up: one from each column. Tapping the same column again just changes your choice.
     const [side, p] = v.split(":"), k = +p; if(g.done.has(k)) return;
-    if(side === "a") gmSay(g.items[k].a);
+    if(side === "a") gmSayItem(g.items[k].a);
     if(!g.sel || g.sel[0] === side){ g.sel = [side, k]; g.wrong = null; return; }
     if(g.sel[1] === k){ g.done.add(k); g.sel = null; g.wrong = null; }
     else { g.misses++; g.wrong = [g.sel, [side, k]]; g.sel = null; setTimeout(() => { if(G === g && g.wrong){ g.wrong = null; render(); } }, 700); }
@@ -151,7 +152,7 @@ function gmBingoStart(){
 }
 const GM_LINES = (() => { const L = []; for(let i = 0; i < 4; i++){ L.push([0,1,2,3].map(j => i * 4 + j)); L.push([0,1,2,3].map(j => j * 4 + i)); } L.push([0,5,10,15], [3,6,9,12]); return L; })();
 const gmCall = g => g.calls[g.ci];
-function gmBingoSay(g){ const c = gmCall(g); if(c && g.how !== "read") gmSay(c.f.ch); }
+function gmBingoSay(g){ const c = gmCall(g); if(c && g.how !== "read") gmSay(c.f.say); }
 function gmBingoNext(g){
   g.ci++; g.bad = null; g.hint = null; g.shown = g.how !== "hear";
   const line = GM_LINES.find(l => l.every(i => g.marked.has(i)));
@@ -181,7 +182,7 @@ function gmBingoHTML(g){
   return `<div class="gmhead"><span class="count">Call ${g.ci + 1} · ${g.marked.size} marked · ${g.mistakes} ${g.mistakes === 1 ? "mistake" : "mistakes"}</span></div>
     <div class="q bcall"><div class="kind">${g.how === "hear" ? "Listen" : "The caller says"}</div>
       <div class="bsnd">${g.shown ? `<b>${esc(c.f.nameRom)}</b>` : `<button class="link" data-act="gm-show">Show the name</button>`}</div>
-      ${g.how !== "read" && clipFor(c.f.ch) ? `<div class="lsplay"><button class="lsbtn" data-act="gm-again"><span aria-hidden="true">▶</span> Again</button></div>` : ""}
+      ${g.how !== "read" && clipFor(c.f.say) ? `<div class="lsplay"><button class="lsbtn" data-act="gm-again"><span aria-hidden="true">▶</span> Again</button></div>` : ""}
       ${g.hint !== null ? `<p class="fb bad">It's on your card, here. Tap it.</p>` : g.bad !== null ? `<p class="fb bad">Not that one.</p>` : ""}</div>
     ${grid}<button class="btn wide bnone" data-act="gm-cell" data-v="none">Not on my card</button>`;
 }
