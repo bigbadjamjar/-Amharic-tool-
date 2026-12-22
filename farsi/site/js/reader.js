@@ -49,6 +49,19 @@ function rdHTML(){
   return "";
 }
 
+// The word you tapped, on a card at the bottom of the screen, so the story itself doesn't move.
+function rdWordCard(s){
+  if(!RD.w) return "";
+  const [li, j] = RD.w.split(":").map(Number), w = s.lines[li] && rdWords(s.lines[li])[j]; if(!w) return "";
+  return `<div class="stword norom-auto" role="status"><div class="stwhead"><span class="am">${esc(w.shown)}</span>${sayBtn(w.key)}<button class="stx" data-act="rd-w" data-v="" aria-label="Close">×</button></div><span class="rom">${esc(w.rom)}</span><span class="en">${esc(STWORDS[w.key] || "")}</span></div>`;
+}
+// A word tapped low on the screen would be behind the card: bring its line just above it.
+function rdWordSeen(){
+  const c = document.querySelector(".stword"), b = document.querySelector('.stw[aria-pressed="true"]'); if(!c || !b) return;
+  const d = b.closest(".stl").getBoundingClientRect().bottom + 8 - c.getBoundingClientRect().top;
+  if(d>0) window.scrollBy({top:d, behavior:"smooth"});
+}
+
 function rdStoryHTML(s){
   if(!s) return "";
   const all = RD.playing>=0, i = STORIES.indexOf(s), next = STORIES[i+1];
@@ -61,10 +74,6 @@ function rdStoryHTML(s){
     const ws = rdWords(line);
     h += `<div class="stl ${RD.playing===li?"now":""}"><div class="stam">${ws.map((w, j) => `${esc(w.pre)}<button class="stw" data-act="rd-w" data-v="${li}:${j}" aria-pressed="${RD.w===li+":"+j}">${esc(w.shown)}</button>${esc(w.post)}`).join(" ")}${canSay(line[0])?`<button class="say" data-act="rd-say" data-v="${li}" aria-label="Listen to this line" title="Listen">▶</button>`:""}</div>
       <span class="rom">${esc(line[1])}</span>${RD.en?`<span class="en">${esc(line[2])}</span>`:""}${glossHTML(line[0],line[1])}`;
-    if(RD.w && +RD.w.split(":")[0]===li){
-      const w = ws[+RD.w.split(":")[1]];
-      if(w) h += `<div class="stword"><div class="stwhead"><span class="am">${esc(w.shown)}</span>${sayBtn(w.key)}<button class="stx" data-act="rd-w" data-v="" aria-label="Close">×</button></div><span class="rom">${esc(w.rom)}</span><span class="en">${esc(STWORDS[w.key] || "")}</span></div>`;
-    }
     h += `</div>`;
   });
   if(!RD.ord) rdShuffle();
@@ -77,7 +86,7 @@ function rdStoryHTML(s){
   const done = Object.keys(RD.ans).length===s.qs.length, right = s.qs.filter((q, qi) => RD.ans[qi]===q[2]).length;
   if(done) h += `<p class="fb ${right===s.qs.length?"good":""}">${right} of ${s.qs.length} right.${right===s.qs.length?" Well done!":" Read it again and try once more?"}${RD.record?" A new best score for this story.":""}</p>`;
   h += `<div class="rdnext">${done?`<button class="btn" data-act="rd-again">Try the quiz again</button>`:""}${next?`<button class="btn primary" data-act="rd-story" data-v="${next.id}" data-from="${RD.from==="unit"?"list":RD.from||"list"}">Next story: ${esc(next.title)} ›</button>`:""}</div>`;
-  return h;
+  return h + rdWordCard(s);
 }
 
 // When the last question is answered: keep the best score, and count it towards today's practice.
@@ -111,7 +120,7 @@ function rdAct(a, v, b){
     window.scrollTo(0,0); return false;
   }
   if(a==="rd-en"){ RD.en = !RD.en; return false; }
-  if(a==="rd-w"){ RD.w = !v || RD.w===v ? null : v; const s = STMAP[RD.id]; if(RD.w && s){ const w = rdWords(s.lines[+v.split(":")[0]])[+v.split(":")[1]]; if(w && canSay(w.key)) playAm(w.key); } return false; }
+  if(a==="rd-w"){ RD.w = !v || RD.w===v ? null : v; const s = STMAP[RD.id]; if(RD.w && s){ const w = rdWords(s.lines[+v.split(":")[0]])[+v.split(":")[1]]; if(w && canSay(w.key)) playAm(w.key); } render(); rdWordSeen(); return true; }
   if(a==="rd-say"){ rdStop(); playAm(STMAP[RD.id].lines[+v][0]); render(); return true; }
   if(a==="rd-all"){ rdStop(); rdPlayAll(0); return true; }
   if(a==="rd-stop"){ rdStop(); return false; }

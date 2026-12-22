@@ -20,7 +20,7 @@ function vPanel(){
   let h=`<div class="note" id="vpanel"><h4><span class="am" style="font-size:1.5rem">${esc(v.am)}</span> <span class="rom">${esc(modern(v.rom))}</span></h4>
     <p><b>${esc(v.en)}</b> ${LMAP[v.lesson]?`<span class="count">· unit ${v.lesson}</span>`:""}</p>
     ${v.be?`<p class="count">The everyday “am, is, are” is a short ending (unit 2): <span class="am">خوبم</span> <span class="rom">khubam</span> “I am fine”. The forms below are the full verb.</p>`:`<p class="count">Past stem: <span class="am">${esc(f.parts[1].am)}</span> <span class="rom">${esc(f.parts[1].rom)}</span> · present stem: <span class="am">${esc(f.parts[2].am)}</span> <span class="rom">${esc(f.parts[2].rom)}</span> · past participle: <span class="am">${esc(f.parts[3].am)}</span> <span class="rom">${esc(f.parts[3].rom)}</span></p>`}</div>`;
-  h+=chips("vtense",av.map(x=>[x[0],x[1]]),t)+`<p class="count" style="margin:6px 0 8px">${esc(info[2])}</p><div class="tbl vtbl">`;
+  h+=chips("vtense",av.map(x=>[x[0],x[1]]),t)+`<p class="count" style="margin:6px 0 8px">${steady(av.map(x=>esc(x[2])),av.indexOf(info))}</p><div class="tbl vtbl">`;
   // tapping a form plays it, like tapping a verb in the list (the ▶ after it does the same)
   PR.forEach((p,i)=>{const x=f[t][i], tap=canSay(x.am)?` data-act="say" data-v="${esc(x.am)}"`:"";
     h+=`<div class="row"><span class="who">${p.am}</span><span class="form"${tap}>${A(x.am,x.rom)}</span>${enCell(v,t,i)}</div>`;});
@@ -62,12 +62,12 @@ function vCards(){
   let h=`<div class="bar">${mini("vdeck",[["mean","Meanings"],["conj","Conjugations"]],C.deck)}${lessonSelect("vclesson",C.clesson)}</div>`;
   if(C.deck==="conj") h+=`<select id="vctense" class="sel" aria-label="Tense" style="margin-bottom:10px;width:100%"><option value="any">Any tense</option>`+TENSES.map(x=>`<option value="${x[0]}" ${C.ctense===x[0]?"selected":""}>${x[1]}</option>`).join("")+`</select>`;
   if(C.deck==="mean"){
-    h+=`<button class="flash" data-act="vflip" aria-label="Flip card">${A(v.am,modern(v.rom))}`+(C.flip?`<span class="en">${esc(v.en)}</span>`:`<span class="hint">Tap to see the meaning</span>`)+`</button><div class="bigbtns">${sayBtn(v.am,"big")}${canSay(v.am)?micBtn(v.am):""}</div>`;
+    h+=`<button class="flash" data-act="vflip" aria-label="Flip card">${A(v.am,modern(v.rom))}`+steady([`<span class="hint">Tap to see the meaning</span>`,`<span class="en">${esc(v.en)}</span>`],+C.flip)+`</button><div class="bigbtns">${sayBtn(v.am,"big")}${canSay(v.am)?micBtn(v.am):""}</div>`;
   }else{
     const f=vforms(v)[t][i];
     h+=`<button class="flash" data-act="vflip" aria-label="Flip card"><span class="count">${esc(TNAME[t])}</span>
       <span class="am" style="font-size:1.7rem">${PR[i].am} · ${esc(v.am)}</span><span class="count">${esc(subj(i))} · ${esc(v.en)}</span>`+
-      (C.flip?`<span class="am" style="margin-top:8px">${esc(f.am)}</span><span class="rom">${esc(f.rom)}</span><span class="en">${esc(enForm(v,t,i).text)}</span>`:`<span class="hint">Say the form, then tap to check</span>`)+`</button>`+(C.flip?sayBtn(f.am,"big"):"");
+      steady([`<span class="hint">Say the form, then tap to check</span>`,`<span class="am" style="margin-top:8px">${esc(f.am)}</span><span class="rom">${esc(f.rom)}</span><span class="en">${esc(enForm(v,t,i).text)}</span>`],+C.flip)+`</button><div class="${inv(C.flip)}">${sayBtn(f.am,"big")}</div>`;
   }
   return h+`<div class="btns" style="grid-template-columns:1fr 2fr"><button class="btn" data-act="vflip">${C.flip?"Hide":"Show"}</button><button class="btn primary" data-act="vnext">Next card</button></div>
     <p class="count" style="text-align:center;margin-top:10px">Cards are drawn at random from ${C.clesson==="all"?"all "+VLIST.length+" verbs":"unit "+C.clesson}. Only units that teach verbs are listed.</p>`;
@@ -200,10 +200,14 @@ function qNumSym(){
 }
 function qNumType(){const n=nPick("type"), w=numWord(n);return {type:"type",kind:"Numbers · type it",big:nStr(n),sub:"Type this number in words",answer:w[0],rom:w[1],num:1};}
 function qNumPad(){const n=nPick("sym");return {type:"type",kind:"Persian digits · type it",big:nStr(n),sub:"Tap the Persian digits",answer:numSym(n),rom:numWord(n)[1],pad:1};}
-function numPad(inp){
-  return `<div class="kbd">${inp}<div class="keys npad">`+Array.from("۱۲۳۴۵۶۷۸۹۰").map(c=>`<button data-act="k-form" data-v="${c}">${c}</button>`).join("")+
-    `<button class="fn" data-act="k-clear">clear</button><button class="fn w2" data-act="k-del">delete</button><button class="fn w2 go" data-act="k-check">Check</button></div></div>`;
+function numPad(inp,after){
+  return kbBox("",inp,`<div class="keys npad">`+Array.from("۱۲۳۴۵۶۷۸۹۰").map(c=>`<button data-act="k-form" data-v="${c}">${c}</button>`).join("")+
+    `<button class="fn" data-act="k-clear">clear</button><button class="fn w2" data-act="k-del">delete</button><button class="fn w2 go" data-act="k-check">Check</button></div>`,after);
 }
+// Your answer with the keys under it. Once it is checked, what comes next (after) takes the place of the keys,
+// which keep their room, so the box you typed in stays where it is.
+const kbBox=(cls,inp,keys,after)=>after===undefined?`<div class="kbd ${cls}">${inp}${keys}</div>`
+  :`<div class="kbd ${cls} done">${inp}<div class="steady"><div class="${cls} inv" aria-hidden="true">${keys}</div><div class="kbafter">${after}</div></div></div>`;
 
 /* ---------- derived data ---------- */
 const LMAP = {}; LESSONS.forEach(l=>LMAP[l.n]=l);
@@ -273,6 +277,36 @@ const fmt=s=>esc(s).replace(/\{([^|}]+)\|([^}]*)\}/g,(_,a,r)=>`<span class="am">
 const chips=(act,items,sel)=>`<div class="chips${items.length>9?" many":""}">`+items.map(([v,l])=>`<button class="chip" data-act="${act}" data-v="${v}" aria-selected="${String(v)===String(sel)}">${l}</button>`).join("")+`</div>`;
 const mini=(act,items,sel)=>`<div class="mini">`+items.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-selected="${v===sel}">${l}</button>`).join("")+`</div>`;
 
+/* Nothing on the page should move when extra text appears. Two ways of keeping its place:
+   steady(): all the texts that can appear in one spot, laid on top of each other with only one visible, so the
+   spot is always as tall as the longest, whatever the screen width, font size or Transcription switch.
+   inv(): class for something that keeps its room before (or after) it shows. */
+const steady=(items,on,cls="")=>`<span class="steady ${cls}">`+items.map((h,i)=>`<span${i===on?"":` class="inv" aria-hidden="true"`}>${h}</span>`).join("")+`</span>`;
+const inv=show=>show?"":"inv";
+/* What you tapped also stays under your finger: if a switch adds or removes text further up the page (word by
+   word, Show English, settings), render() scrolls by the difference. For a button in the top bar, the first
+   thing in view keeps its place instead. Pages that open at the top are left alone. */
+let TAPPED=null;
+const TAP_MARKS="h2,h3,h4,p,.row,.bub,.stl,.opt,.tile,.note,.topic,.gmcard,.pcard";
+function tapFind(t){
+  const all=[...document.querySelectorAll(t.sel)].filter(el=>t.act===undefined||(el.dataset.act===t.act&&el.dataset.v===t.v));
+  return all[t.n];
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); TAPPED=null; if(!b) return;
+  const inApp=!!b.closest("#app"), t=inApp?{sel:"#app [data-act]",act:b.dataset.act,v:b.dataset.v}:{sel:TAP_MARKS.split(",").map(x=>"#app "+x).join(",")};
+  const all=[...document.querySelectorAll(t.sel)].filter(el=>!inApp||(el.dataset.act===t.act&&el.dataset.v===t.v));
+  const head=document.querySelector("header").getBoundingClientRect().bottom;
+  t.n=inApp?all.indexOf(b):all.findIndex(el=>el.getBoundingClientRect().top>=head);
+  if(t.n<0) return;
+  t.y=all[t.n].getBoundingClientRect().top; t.scroll=window.scrollY; TAPPED=t;
+  setTimeout(()=>{ if(TAPPED===t) TAPPED=null; },0);
+},true);
+function tapKeep(){
+  const t=TAPPED, el=t&&tapFind(t); if(!el||el.closest(".kbd,.stword")) return;
+  const d=el.getBoundingClientRect().top-t.y; if(Math.abs(d)>.5) window.scrollBy({top:d,behavior:"instant"});
+}
+
 function tableHTML(t){
   let h=`<div class="tbl">`;
   PR.forEach((p,i)=>{h+=`<div class="row"><span class="who">${p.am}</span><span class="form">${A(t.am[i],t.rom[i])}</span><span class="en">${esc(tEn(t,i))}</span></div>`;});
@@ -295,7 +329,7 @@ function flashHTML(words,key){
   if(F.key!==key||F.order.length!==words.length){F.key=key;F.order=words.map((_,i)=>i);F.i=0;F.flip=false;}
   const w=words[F.order[F.i%words.length]];
   return `<button class="flash" data-act="flip" aria-label="Flip card">${A(w[0],w[1])}`+
-    (F.flip?`<span class="en">${esc(w[2])}</span>`:`<span class="hint">Tap to see the meaning</span>`)+`</button><div class="bigbtns">${sayBtn(w[0],"big")}${canSay(w[0])?micBtn(w[0]):""}</div>
+    steady([`<span class="hint">Tap to see the meaning</span>`,`<span class="en">${esc(w[2])}</span>`],+F.flip)+`</button><div class="bigbtns">${sayBtn(w[0],"big")}${canSay(w[0])?micBtn(w[0]):""}</div>
     <div class="btns"><button class="btn" data-act="card" data-v="-1">Back</button>
     <button class="btn" data-act="mix">Shuffle</button>
     <button class="btn primary" data-act="card" data-v="1">Next</button></div>
@@ -354,8 +388,8 @@ function fidelChart(){
   const forms=letterForms(p);
   let h=`<p class="lead">Persian is written right to left, in 32 letters. Most letters join the next one and change shape a little with their place in the word. Short vowels are usually not written. Tap a letter to hear its name and see its shapes. Press ▶ beside the example to hear the letter in a word.</p>
    <div class="peek"><span class="am nosay"><span class="pkch">${p.ch}</span></span><div class="pktxt"><b>${esc(p.snd)}</b><small>${esc(p.nameRom)} <span class="am nosay">${esc(p.name)}</span></small><small>${p.join?"joins both ways":"doesn't join the next letter"}</small></div>${sayBtn(p.say,"pk")||`<span class="say pk pkgap" aria-hidden="true"></span>`}</div>
-   <div class="lforms">${forms.map((x,i)=>`<div><span class="am nosay">${x}</span><small>${FORM_NAMES[i]}</small></div>`).join("")}</div>
-   <p class="lex">Example: ${A(p.ex[0],p.ex[1])} <span class="en">${esc(p.ex[2])}</span></p>${p.note?`<p class="count">${esc(p.note)}</p>`:""}
+   <div class="lcard"><div class="lforms">${forms.map((x,i)=>`<div><span class="am nosay">${x}</span><small>${FORM_NAMES[i]}</small></div>`).join("")}</div>
+   ${steady(FID.map(f=>`<p class="lex">Example: ${A(f.ex[0],f.ex[1])} <span class="en">${esc(f.ex[2])}</span></p>${f.note?`<p class="count">${esc(f.note)}</p>`:""}`),FID.indexOf(p))}</div>
    <div class="lgrid">${FID.map(f=>`<button data-act="pick" data-v="${f.ch}" aria-pressed="${f.ch===p.ch}"><span class="am nosay">${f.ch}</span><small>${esc(f.snd)}</small></button>`).join("")}</div>
    <div class="tip"><b>Seven letters don't join forwards.</b> <span class="am nosay norom-auto">ا د ذ ر ز ژ و</span> join the letter before them but never the one after, so a gap follows them: <span class="am">دوست</span> <span class="rom">dust</span> “friend”, <span class="am">ورزش</span> <span class="rom">varzesh</span> “sport”.</div>
    <div class="tip"><b>Short vowels aren't written.</b> a, e and o are left out: <span class="am">مرد</span> <span class="rom">mard</span> “man”, <span class="am">گل</span> <span class="rom">gol</span> “flower”. Long ā, i and u are written with <span class="am nosay norom-auto">ا</span>, <span class="am nosay norom-auto">ی</span> and <span class="am nosay norom-auto">و</span>: <span class="am">نان</span> <span class="rom">nān</span>, <span class="am">سیب</span> <span class="rom">sib</span>, <span class="am">دور</span> <span class="rom">dur</span>. You learn each word's vowels with the word: that's what the transcription is for.</div>
@@ -373,24 +407,28 @@ function fidelKey(){
   return `<p class="lead">The transcription is a guide to the sound. Stress usually falls on the last syllable, except in verbs with mi- and na-, which take it at the front.</p>
    <div class="tbl"><table class="keytab">`+rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")+`</table></div>`;
 }
-function kbHTML(t,prac){
+// after: what to show once the answer is checked
+function kbHTML(t,prac,after){
   const done=t.result!==null&&t.result!==undefined;
+  if(!done) after=undefined;
   const inp=`<input class="tin am ${t.result==="ok"?"ok":t.result==="no"?"no":""}" id="tin" dir="rtl" lang="fa" value="${esc(t.typed)}" inputmode="${S.kb.native?"text":"none"}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in Persian" placeholder="${S.kb.native?"Type here":"Your answer"}" ${done||!S.kb.native?"readonly":""}>`;
-  if(done) return inp;
-  if(!prac&&t.qs&&t.qs[t.i].pad) return numPad(inp);
+  // the line for "Show answer" is always there in practice, so the keys don't move when it is used
+  const shown=prac?`<p class="fb ${inv(t.shown&&!done)}" style="text-align:center;margin:0 0 6px">Answer: <span class="am">${esc(t.q.answer)}</span></p>`:"";
+  if(done&&S.kb.native) return shown+inp+after;
+  if(!prac&&t.qs&&t.qs[t.i].pad) return numPad(inp,after);
   const links=`<div class="kbar"><button class="link" data-act="k-native">${S.kb.native?"Use the on-screen keys":"Use my phone's keyboard"}</button>`+
      (prac?`<button class="link" data-act="p-show">${t.shown?"Hide answer":"Show answer"}</button>`:"")+
      `</div>`+(S.kb.native||S.mode==="test"?"":`<p class="count" style="margin-top:4px">${S.rom?"To hide the sounds on the keys, turn off Transcription at the top.":"Sounds on the keys are hidden. Turn on Transcription at the top to show them."}</p>`);
-  const shown=prac&&t.shown?`<p class="fb" style="text-align:center;margin:0 0 6px">Answer: <span class="am">${esc(t.q.answer)}</span></p>`:"";
   if(S.kb.native) return shown+inp+`<button class="btn primary wide" data-act="k-check" style="margin-top:8px">Check</button>`+links;
   const snd=S.rom&&S.mode!=="test";
-  let h=shown+`<div class="kbd fakb">${inp}`+KB_ROWS.map(r=>`<div class="krow">`+r.map(c=>`<button data-act="k-form" data-v="${c}"><span class="am nosay">${c}</span>${snd?`<small>${esc(KB_SND[c]||"")}</small>`:""}</button>`).join("")+`</div>`).join("")+
-     `<div class="krow kfn"><button class="fn" data-act="k-clear">clear</button><button class="fn w2" data-act="k-space">space</button><button class="fn" data-act="k-form" data-v="\u200c" title="Half space">half</button><button class="fn" data-act="k-del">delete</button><button class="fn w2 go" data-act="k-check">Check</button></div></div>`;
-  return h+links;
+  let h=shown+kbBox("fakb",inp,KB_ROWS.map(r=>`<div class="krow">`+r.map(c=>`<button data-act="k-form" data-v="${c}"><span class="am nosay">${c}</span>${snd?`<small>${esc(KB_SND[c]||"")}</small>`:""}</button>`).join("")+`</div>`).join("")+
+     `<div class="krow kfn"><button class="fn" data-act="k-clear">clear</button><button class="fn w2" data-act="k-space">space</button><button class="fn" data-act="k-form" data-v="\u200c" title="Half space">half</button><button class="fn" data-act="k-del">delete</button><button class="fn w2 go" data-act="k-check">Check</button></div>`,after);
+  return h+(done?`<div class="inv" aria-hidden="true">${links}</div>`:links);
 }
+const letAsk=f=>"Type the letter called "+f.nameRom+" (“"+f.snd+"”)";
 function newPrac(){
   const P=S.prac; P.typed="";P.result=null;P.shown=false;S.kb.cons=null;
-  if(P.src==="letters"){const f=pick(FID);P.q={big:f.nameRom,sub:"Type the letter called "+f.nameRom+" (“"+f.snd+"”)",answer:f.ch};}
+  if(P.src==="letters"){const f=pick(FID);P.q={big:f.nameRom,sub:letAsk(f),answer:f.ch};}
   else{
     let pool = P.src==="extra"?EXTRA_ALL : lessonWords(P.lesson==="all"?FULL:[+P.lesson]);
     pool=pool.filter(typable); const w=pick(pool);
@@ -401,9 +439,9 @@ function fidelType(){
   const P=S.prac; if(!P.q) newPrac();
   let h=`<div class="bar">${mini("psrc",[["letters","Letters"],["words","Course words"],["extra","Extra words"]],P.src)}</div>`;
   if(P.src==="words") h+=chips("plesson",[["all","All"]].concat(FULL.map(n=>[n,"Unit "+n])),P.lesson);
-  h+=`<div class="q slim"><div class="kind">Type in Persian</div><div class="big">${esc(P.q.big)}</div><div class="sub ${P.q.subRom?"rom":""}">${esc(P.q.sub)}</div></div>`;
-  if(P.result) h+=kbHTML(P,true)+`<p class="fb ${P.result==="ok"?"good":"bad"}">${P.result==="ok"?"Correct":"Not quite. It is"} <span class="am">${P.result==="ok"?"":esc(P.q.answer)}</span></p>
-        <button class="btn primary wide" data-act="p-next" style="margin-top:12px">Next</button>`;
+  h+=`<div class="q slim"><div class="kind">Type in Persian</div><div class="big">${esc(P.q.big)}</div><div class="sub ${P.q.subRom?"rom":""}">${P.src==="letters"?steady(FID.map(f=>esc(letAsk(f))),FID.findIndex(f=>f.ch===P.q.answer)):esc(P.q.sub)}</div></div>`;
+  if(P.result) h+=kbHTML(P,true,`<p class="fb ${P.result==="ok"?"good":"bad"}">${P.result==="ok"?"Correct":"Not quite. It is"} <span class="am">${P.result==="ok"?"":esc(P.q.answer)}</span></p>
+        <button class="btn primary wide" data-act="p-next" style="margin-top:12px">Next</button>`);
   else h+=kbHTML(P,true);
   return h;
 }
@@ -752,10 +790,10 @@ function bsIntro(){
 function bsHTML(page){
   const B=S.bs, h0=BS_HOW.find(x=>x[0]===B.how)||BS_HOW[1], m=BS_MODES.find(x=>x[0]===B.mode)||BS_MODES[1];
   return `<div class="note bset"><h4>${page?"Settings for building sentences":"Settings"}</h4>
-    <p class="count">How the words are given</p>${mini("bs-how",BS_HOW.map(x=>[x[0],x[1]]),B.how)}<p class="count bhelp">${esc(h0[2])}</p>`+
-    (B.how==="step"?`<p class="count">Wrong choices</p>${mini("bs-mode",BS_MODES.map(x=>[x[0],x[1]]),B.mode)}<p class="count bhelp">${esc(m[2])}</p>
+    <p class="count">How the words are given</p>${mini("bs-how",BS_HOW.map(x=>[x[0],x[1]]),B.how)}<p class="count bhelp">${steady(BS_HOW.map(x=>esc(x[2])),BS_HOW.indexOf(h0))}</p>`+
+    (B.how==="step"?`<p class="count">Wrong choices</p>${mini("bs-mode",BS_MODES.map(x=>[x[0],x[1]]),B.mode)}<p class="count bhelp">${steady(BS_MODES.map(x=>esc(x[2])),BS_MODES.indexOf(m))}</p>
     <p class="count">Choices for each word</p>${mini("bs-n",[2,3,4,6].map(n=>[String(n),String(n)]),String(B.n))}`:"")+`
-    <p class="count">Transcription</p>${mini("bs-rom",[["on","Show"],["off","Hide"]],S.rom?"on":"off")}<p class="count bhelp">${S.rom?"Each Persian word also shows in English letters. Easier if you're still learning to read the script.":"Persian shows in its own script only. Harder: you read the letters yourself."} Same as the Transcription switch at the top.</p>
+    <p class="count">Transcription</p>${mini("bs-rom",[["on","Show"],["off","Hide"]],S.rom?"on":"off")}<p class="count bhelp">${steady(["Each Persian word also shows in English letters. Easier if you're still learning to read the script.","Persian shows in its own script only. Harder: you read the letters yourself."].map(x=>x+" Same as the Transcription switch at the top."),S.rom?0:1)}</p>
     <p class="count">Word by word</p>${mini("bs-gloss",[["on","Show"],["off","Hide"]],S.gloss?"on":"off")}<p class="count bhelp">After each answer, the English meaning shows under each Persian word, in Persian word order, so you can see how the sentence is built.</p>
     <p class="count">Units</p><select id="bs-upto" class="sel" aria-label="Units"><option value="0">All units</option>${FULL.map(n=>`<option value="${n}" ${B.upto===n?"selected":""}>Units 1 to ${n}</option>`).join("")}</select>
     <p class="count">Tenses</p><div class="chips wrapchips">${TENSES.filter(t=>B_TENSES.includes(t[0])).map(t=>`<button class="chip" data-act="bs-tense" data-v="${t[0]}" aria-selected="${B.tenses.includes(t[0])}">${esc(t[1])}</button>`).join("")}</div>
@@ -767,9 +805,11 @@ function slotHTML(Q,q){
   const W=q.words, done=Q.result!==null;
   if(!Q.slot) Q.slot={n:0,opts:null,bad:[],errs:[]};
   const st=Q.slot; if(!done&&!st.opts) st.opts=bOptions(W[st.n],S.bs);
-  let h=`<div class="built slots ${done?(Q.result==="ok"?"right":"wrong"):""}">`+W.map((w,j)=>
-    j<st.n?`<span class="tile am filled">${esc(w.am)}${romTag(tRom(w.am,w.rom))}</span>`
-    :`<span class="tile gap ${j===st.n&&!done?"now":""}" aria-label="${j===st.n?"next word":"word to come"}">${j===st.n&&!done?"?":"…"}</span>`).join("")+`</div>`;
+  // the box has room for the finished sentence from the start (an unseen copy sits behind it)
+  const word=w=>`<span class="tile am filled">${esc(w.am)}${romTag(tRom(w.am,w.rom))}</span>`;
+  let h=`<div class="steady"><div class="built slots ${done?(Q.result==="ok"?"right":"wrong"):""}">`+W.map((w,j)=>
+    j<st.n?word(w)
+    :`<span class="tile gap ${j===st.n&&!done?"now":""}" aria-label="${j===st.n?"next word":"word to come"}">${j===st.n&&!done?"?":"…"}<small class="rom inv" aria-hidden="true">a</small></span>`).join("")+`</div><div class="built slots inv" aria-hidden="true">${W.map(word).join("")}</div></div>`;
   if(!done){
     h+=`<div class="bar" style="margin:10px 0 0"><span class="count">Word ${st.n+1} of ${W.length}</span><button class="link" data-act="bs-open">${S.bsOpen?"Hide settings":"Settings"}</button></div><div class="tiles slot-opts">`+st.opts.map((o,j)=>{const bad=st.bad.includes(j);
       return `<button class="tile am ${bad?"no":""}" data-act="s-pick" data-v="${j}" ${bad?"disabled":""}>${esc(o.am)}${romTag(tRom(o.am,o.rom))}</button>`;}).join("")+`</div>`;
@@ -809,17 +849,19 @@ function renderTest(){
   if(bsAll(q)) slotAsOrder(q);
   let h=`<div class="prog"><i style="width:${(Q.i+(answered?1:0))/QN*100}%"></i></div>
    <div class="bar" style="margin:0"><span class="count">Question ${Q.i+1} of ${QN}</span><button class="link" data-act="quit">End test</button></div>
-   <div class="q ${q.type==="type"&&!q.listen?"slim":""} ${q.listen?"lsq":""}">`+(q.listen?lsHead(q,answered):`<div class="kind">${esc(q.kind)}</div><div class="big ${q.bigAm?"am":""} ${q.kind==="Letters"&&!answered||q.parts?"nosay":""}"${qLetSay(q,q.big)}>${esc(q.big)}</div>${bigR?`<div class="rom bigrom">${esc(bigR)}</div>`:""}${q.clock?clockSVG(q.clock[0],q.clock[1],92):""}${q.parts?drSayBtn(q.parts):""}<div class="sub ${q.subRom?"rom":""}">${bsAll(q)?"Tap the words in the right order":!q.subRom&&!qNoRom(q)&&ETH_RE.test(q.sub||"")?romRuns(q.sub):esc(q.sub)}</div>`)+`</div>`;
+   <div class="q ${q.type==="type"&&!q.listen?"slim":""} ${q.listen?"lsq":""}">`+(q.listen?lsHead(q,answered):`<div class="kind">${esc(q.kind)}</div><div class="big ${q.bigAm?"am":""} ${q.kind==="Letters"&&!answered||q.parts?"nosay":""}"${qLetSay(q,q.big)}>${esc(q.big)}${q.kind==="Letters"&&!answered&&q.bigAm&&canSay(letterSay(q.big))?`<span class="say inv" aria-hidden="true">▶</span>`:""}</div>${bigR?`<div class="rom bigrom">${esc(bigR)}</div>`:""}${q.clock?clockSVG(q.clock[0],q.clock[1],92):""}${q.parts?drSayBtn(q.parts):""}<div class="sub ${q.subRom?"rom":""}">${bsAll(q)?"Tap the words in the right order":!q.subRom&&!qNoRom(q)&&ETH_RE.test(q.sub||"")?romRuns(q.sub):esc(q.sub)}</div>`)+`</div>`;
   let ok;
   if(q.type==="type"){
-    h+=q.en?enInHTML(Q):kbHTML(Q); ok=Q.result==="ok";
+    if(q.en) h+=enInHTML(Q); else if(!answered) h+=kbHTML(Q); ok=Q.result==="ok";
   }else if(q.type==="slot"&&!bsAll(q)){
     ok=Q.result==="ok"; h+=slotHTML(Q,q);
   }else if(q.type==="order"||q.type==="slot"){
     ok=Q.result==="ok";
     const tr=j=>romTag(q.tileRom?q.tileRom[j]:tRom(q.tiles[j]));
-    h+=`<div class="built ${answered?(ok?"right":"wrong"):""}">`+(Q.built.length?Q.built.map((j,p)=>`<button class="tile am" data-act="o-rem" data-v="${p}" ${answered?"disabled":""}>${esc(q.tiles[j])}${tr(j)}</button>`).join(""):`<span class="count">Your sentence appears here</span>`)+`</div>`;
-    if(q.type==="slot"&&!answered) h+=`<div class="bar" style="margin:10px 0 0"><span class="count">Put the ${q.tiles.length} words in order</span><button class="link" data-act="bs-open">${S.bsOpen?"Hide settings":"Settings"}</button></div>`;
+    h+=`<div class="built ${answered?(ok?"right":"wrong"):""}">`+Q.built.map((j,p)=>`<button class="tile am" data-act="o-rem" data-v="${p}" ${answered?"disabled":""}>${esc(q.tiles[j])}${tr(j)}</button>`).join("")+
+      // the words still to come, unseen, so the box is the size of the whole sentence from the start
+      q.tiles.map((w,j)=>Q.built.includes(j)?"":`<button class="tile am inv" disabled aria-hidden="true">${esc(w)}${tr(j)}</button>`).join("")+(Q.built.length?"":`<span class="count bempty">Your sentence appears here</span>`)+`</div>`;
+    if(q.type==="slot") h+=`<div class="bar ${inv(!answered)}" style="margin:10px 0 0"><span class="count">Put the ${q.tiles.length} words in order</span><button class="link" data-act="bs-open">${S.bsOpen?"Hide settings":"Settings"}</button></div>`;
     h+=`<div class="tiles">`+q.tiles.map((w,j)=>`<button class="tile am ${Q.built.includes(j)?"used":""}" data-act="o-add" data-v="${j}" ${answered||Q.built.includes(j)?"disabled":""}>${esc(w)}${tr(j)}</button>`).join("")+`</div>`;
     if(!answered) h+=`<button class="btn primary wide" data-act="o-check" style="margin-top:14px" ${Q.built.length===q.tiles.length?"":"disabled"}>Check</button>`;
     if(q.type==="slot"&&!answered&&S.bsOpen) h+=bsHTML();
@@ -828,16 +870,17 @@ function renderTest(){
     q.opts.forEach((o,j)=>{
       const cls=answered?(j===q.ans?" right":j===Q.picked?" wrong":""):"";
       h+=`<button class="opt${cls}" data-act="ans" data-v="${j}" ${answered?"disabled":""}>`+
-         (q.optAm?`<span class="am">${esc(o.l)}</span>`+(answered?(o.r?`<span class="rom">${esc(o.r)}</span>`:""):qNoRom(q)?"":(r=>r?`<span class="rom">${esc(r)}</span>`:"")(tRom(o.l,o.r))):`<span>${esc(o.l)}</span>`)+`</button>`;
+         (q.optAm?`<span class="am">${esc(o.l)}</span>`+(answered?(o.r?`<span class="rom">${esc(o.r)}</span>`:""):qNoRom(q)?(o.r?`<span class="rom inv" aria-hidden="true">${esc(o.r)}</span>`:""):(r=>r?`<span class="rom">${esc(r)}</span>`:"")(tRom(o.l,o.r))):`<span>${esc(o.l)}</span>`)+`</button>`;
     });
     h+=`</div>`;
   }
   if(answered){
-    h+=`<p class="fb ${ok?"good":"bad"}">${ok&&Q.near?`Correct. Check the spelling: <b>${esc(q.answer)}</b>`:ok&&q.en&&Q.typed&&enNorm(Q.typed)!==enNorm(q.answer)?`Correct. In full: <b>${esc(q.answer)}</b>`:ok?"Correct":q.type==="slot"&&Q.slot&&!bsAll(q)?`Built, with ${Q.slot.errs.length} wrong ${Q.slot.errs.length===1?"pick":"picks"}. The sentence is:`:q.type==="order"||q.type==="slot"?"Not quite. The right order is:":q.type==="type"&&q.en?`Not quite. It is <b>${esc(q.answer)}</b>`:q.type==="type"?`Not quite. It is <span class="am"${qLetSay(q,q.answer)}>${esc(q.answer)}</span>`:"Not quite. The answer is highlighted in green."}</p>${q.type==="order"||q.type==="slot"?`<p class="ans"><span class="am">${esc(q.answer)}</span><span class="rom">${esc(q.rom)}</span></p>`:""}
+    const after=`<p class="fb ${ok?"good":"bad"}">${ok&&Q.near?`Correct. Check the spelling: <b>${esc(q.answer)}</b>`:ok&&q.en&&Q.typed&&enNorm(Q.typed)!==enNorm(q.answer)?`Correct. In full: <b>${esc(q.answer)}</b>`:ok?"Correct":q.type==="slot"&&Q.slot&&!bsAll(q)?`Built, with ${Q.slot.errs.length} wrong ${Q.slot.errs.length===1?"pick":"picks"}. The sentence is:`:q.type==="order"||q.type==="slot"?"Not quite. The right order is:":q.type==="type"&&q.en?`Not quite. It is <b>${esc(q.answer)}</b>`:q.type==="type"?`Not quite. It is <span class="am"${qLetSay(q,q.answer)}>${esc(q.answer)}</span>`:"Not quite. The answer is highlighted in green."}</p>${q.type==="order"||q.type==="slot"?`<p class="ans"><span class="am">${esc(q.answer)}</span><span class="rom">${esc(q.rom)}</span></p>`:""}
 ${q.parts&&q.bigRom?`<p class="drans"><span class="am nosay norom-auto">${esc(q.parts.join(" "))}</span>${drSayBtn(q.parts)}${bigR?"":` <span class="rom">${esc(q.bigRom)}</span>`}</p>`:""}${q.ansParts?`<p class="drans">${drSayBtn(q.ansParts,"Hear the answer")}</p>`:""}
 ${q.en&&!ok&&Q.typed.trim()?`<button class="link" data-act="t-own">I was right: count it</button>`:""}
 ${glossQHTML(q)}
         <button class="btn primary wide" data-act="next" style="margin-top:12px">${Q.i===QN-1?"See result":"Next question"}</button>`;
+    h+=q.type==="type"&&!q.en?kbHTML(Q,false,after):after;
   }
   return h;
 }
@@ -901,6 +944,7 @@ async function readIncoming(text){
 const MODES=["welcome","course","ref","test","prog"];
 const TABOF={eth:"course",fidel:"course",num:"course",me:null,who:null,find:null};   // pages that light up another tab
 function render(){
+  if(TAPPED&&window.scrollY!==TAPPED.scroll) TAPPED=null;   // the tap already moved to another part of the page
   schemeApply(S.scheme);
   document.body.classList.toggle("norom",!S.rom);
   document.body.classList.toggle("welcoming",S.mode==="welcome");
@@ -919,6 +963,7 @@ function render(){
   autoRom($("#app"));
   addSayButtons($("#app"));
   document.querySelectorAll("#app [data-keepscroll]").forEach(el=>{ const k=el.dataset.keepscroll; if(k in keep) el.scrollTop=keep[k]; });
+  tapKeep();
   const ein=$("#tin.en"); if(ein&&!ein.readOnly&&document.activeElement!==ein) ein.focus({preventScroll:true});   // typed English answers: straight to the keyboard
   // listening questions play by themselves, once, when they first appear
   const Q=S.quiz; if(S.mode==="test"&&Q&&!Q.done){const q=Q.qs[Q.i]; if(q.listen&&Q.heard!==Q.i){Q.heard=Q.i; playAm(q.listen);}}
@@ -932,14 +977,16 @@ function check(){
   t.result = q.en ? (m==="no"?"no":"ok") : canon(nz(t.typed))===canon(nz(q.answer))&&t.typed.trim()!=="" ? "ok":"no";
   if(t===S.quiz){ if(t.result==="ok")t.score++; else t.misses.push({q,p:t.typed}); record(q,t.result==="ok"); }
 }
+// While you type, a list or answer may grow but doesn't shrink, so what is under it doesn't jump up and down.
+const swapIn=(el,h)=>{ el.style.minHeight=el.offsetHeight+"px"; el.innerHTML=h; };
 document.addEventListener("input",e=>{
-  if(e.target.id==="nin"){S.num.n=e.target.value;$("#nout").innerHTML=numOut();}
+  if(e.target.id==="nin"){S.num.n=e.target.value;swapIn($("#nout"),numOut());}
   if(e.target.id==="tin"){const t=typing(); if(t) t.typed=e.target.value;}
   if(e.target.id==="findq"){S.find.q=e.target.value;findRefresh();}
   if(e.target.id==="pf-add") S.pf.add=e.target.value;
   if(e.target.id==="pf-ren") S.pf.ren=e.target.value;
   if(e.target.id==="pf-in") S.pf.inText=e.target.value;
-  if(e.target.id==="vsearch"){S.v.q=e.target.value;const m=vMatch();if(m.length&&!m.some(x=>x[1]===S.v.sel))S.v.sel=m[0][1];$("#vlist").innerHTML=vListHTML();const p=$("#vpanel");}
+  if(e.target.id==="vsearch"){S.v.q=e.target.value;const m=vMatch();if(m.length&&!m.some(x=>x[1]===S.v.sel))S.v.sel=m[0][1];swapIn($("#vlist"),vListHTML());const p=$("#vpanel");}
 });
 document.addEventListener("change",e=>{
   const id=e.target.id, val=e.target.value;

@@ -82,7 +82,8 @@ function lsHead(q, answered){
   const slow = lsSlow();
   let h = `<div class="kind">${esc(q.kind)}</div><div class="lsplay"><button class="lsbtn" data-act="say" data-v="${esc(q.listen)}" aria-label="Play again"><span aria-hidden="true">▶</span> Play</button>`+
     (slow ? `<button class="lsbtn slow" data-act="say-slow" data-v="${esc(q.listen)}" aria-label="Play slower"><span aria-hidden="true">🐢</span> Slower</button>` : "")+`</div>`;
-  if(answered) h += `<div class="heard"><span class="am nosay">${esc(q.listen)}</span>${q.heardRom?`<span class="rom">${esc(q.heardRom)}</span>`:""}${q.heardEn?`<span class="en">${esc(q.heardEn)}</span>`:""}</div>`;
-  else h += `<div class="sub">${esc(q.sub)}</div>`+(q.type==="type"&&q.heardEn?(S.quiz&&S.quiz.hint===S.quiz.i?`<div class="sub">It means “${esc(q.heardEn)}”</div>`:`<button class="link" data-act="ls-hint" style="margin-top:6px">Hint: show the meaning</button>`):"");
-  return h;
+  // the room for what was said is kept from the start, so the answers below don't move when it shows
+  const heard = `<div class="heard"><span class="am nosay">${esc(q.listen)}</span>${q.heardRom?`<span class="rom">${esc(q.heardRom)}</span>`:""}${q.heardEn?`<span class="en">${esc(q.heardEn)}</span>`:""}</div>`, sub = `<div class="sub">${esc(q.sub)}</div>`;
+  const asks = q.type==="type"&&q.heardEn ? [sub+`<button class="link" data-act="ls-hint" style="margin-top:6px">Hint: show the meaning</button>`, sub+`<div class="sub">It means “${esc(q.heardEn)}”</div>`] : [sub];
+  return h + steady(asks.concat(heard), answered ? asks.length : asks.length>1&&S.quiz&&S.quiz.hint===S.quiz.i ? 1 : 0);
 }
