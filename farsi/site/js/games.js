@@ -74,7 +74,7 @@ function gmPairsHTML(g){
     `<div class="tbl wl2">${g.items.map(x => `<div class="row vrow"><span class="form">${drLine([x.a], x.r)}</span><span class="en">${esc(x.e)}</span></div>`).join("")}</div>`);
   if(g.style === "memory"){
     return head + `<div class="gmgrid mem">` + g.cards.map((c, i) => { const up = g.done.has(c.p) || g.open.includes(i), bad = g.lock && g.open.includes(i);
-      return `<button class="gmcard ${up ? "up" : ""} ${g.done.has(c.p) ? "ok" : ""} ${bad ? "no" : ""} ${c.side === "a" ? "isam" : ""}" data-act="gm-tap" data-v="${i}" aria-label="${up ? esc(c.t) : "Hidden card"}">${up ? (c.side === "a" ? `<span class="am norom-auto">${esc(c.t)}</span>${romTag(c.r)}` : `<span>${esc(c.t)}</span>`) : `<span class="gmback norom-auto" aria-hidden="true">ፊ</span>`}</button>`; }).join("") + `</div>
+      return `<button class="gmcard ${up ? "up" : ""} ${g.done.has(c.p) ? "ok" : ""} ${bad ? "no" : ""} ${c.side === "a" ? "isam" : ""}" data-act="gm-tap" data-v="${i}" aria-label="${up ? esc(c.t) : "Hidden card"}">${steady([`<span class="gmback norom-auto" aria-hidden="true">ፊ</span>`, c.side === "a" ? `<span class="am norom-auto">${esc(c.t)}</span>${romTag(c.r)}` : `<span>${esc(c.t)}</span>`], +up)}</button>`; }).join("") + `</div>
       <p class="count gmhelp">Turn over two cards. Find each Persian word and its meaning.</p>`;
   }
   const cell = (side, k) => { const x = g.items[k], on = g.sel && g.sel[0] === side && g.sel[1] === k, bad = g.wrong && g.wrong.some(w => w[0] === side && w[1] === k), ok = g.done.has(k);
@@ -126,7 +126,7 @@ function gmSpeedHTML(g){
     <div class="prog gmprog"><i id="gm-bar" style="width:${left / (GM_SECS * 10)}%"></i></div>
     <div class="q gmq"><div class="big ${q.bigAm ? "am" : ""} nosay">${esc(q.big)}</div>${q.bigAm && !qNoRom(q) && tRom(q.big) ? `<div class="rom bigrom">${esc(tRom(q.big))}</div>` : ""}<div class="sub">${esc(q.sub)}</div></div>
     <div class="gmopts">${q.opts.map((o, j) => { const cls = g.picked !== null ? (j === q.ans ? " right" : j === g.picked ? " wrong" : "") : "";
-      return `<button class="opt${cls}" data-act="gm-pick" data-v="${j}" ${g.picked !== null ? "disabled" : ""}>${q.optAm ? `<span class="am">${esc(o.l)}</span>` + ((g.picked !== null || !qNoRom(q)) && o.r ? `<span class="rom">${esc(o.r)}</span>` : "") : `<span>${esc(o.l)}</span>`}</button>`; }).join("")}</div>`;
+      return `<button class="opt${cls}" data-act="gm-pick" data-v="${j}" ${g.picked !== null ? "disabled" : ""}>${q.optAm ? `<span class="am">${esc(o.l)}</span>` + (o.r ? `<span class="rom ${inv(g.picked !== null || !qNoRom(q))}">${esc(o.r)}</span>` : "") : `<span>${esc(o.l)}</span>`}</button>`; }).join("")}</div>`;
 }
 
 /* ----- 3. letter bingo -----
@@ -173,7 +173,7 @@ function gmBingoTap(v){
 }
 function gmBingoHTML(g){
   const grid = `<div class="bingo norom-auto ${g.won ? "won" : ""}">${g.card.map((f, i) => { const m = g.marked.has(i), inLine = g.line && g.line.includes(i);
-    return `<button class="bcell ${m ? "on" : ""} ${inLine ? "line" : ""} ${g.bad === i ? "no" : ""} ${g.hint === i ? "hint" : ""}" data-act="gm-cell" data-v="${i}" ${g.won || g.out || m ? "disabled" : ""}><span class="am">${g.shapes ? g.shapes[i] : f.ch}</span>${(m || g.won || g.out) ? `<small class="rom">${esc(f.nameRom)}</small>` : ""}</button>`; }).join("")}</div>`;
+    return `<button class="bcell ${m ? "on" : ""} ${inLine ? "line" : ""} ${g.bad === i ? "no" : ""} ${g.hint === i ? "hint" : ""}" data-act="gm-cell" data-v="${i}" ${g.won || g.out || m ? "disabled" : ""}><span class="am">${g.shapes ? g.shapes[i] : f.ch}</span><small class="rom ${inv(m || g.won || g.out)}">${esc(f.nameRom)}</small></button>`; }).join("")}</div>`;
   if(g.won || g.out){
     return `<div class="score"><div class="count">Letter bingo</div><div class="n norom-auto">${g.won ? "<span class=\"am\">بینگو!</span>" : "No bingo"}</div><p style="margin:6px auto">${g.won ? `Bingo after ${g.calls_used} calls, with ${g.mistakes || "no"} ${g.mistakes === 1 ? "mistake" : "mistakes"}.` : "Every letter has been called. Try another card."}</p>${g.won ? `<p class="count">${g.record ? "Your quickest bingo yet!" : `Quickest: ${S.gm.best[g.key]} calls`} · ${S.gm.best.bingos} ${S.gm.best.bingos === 1 ? "bingo" : "bingos"} so far</p>` : ""}</div>` + grid +
       `<div class="stack" style="margin-top:16px"><button class="btn primary wide" data-act="gm-start" data-v="bingo">New card</button><button class="btn wide" data-act="gm-quit">All games</button></div>`;
@@ -183,7 +183,7 @@ function gmBingoHTML(g){
     <div class="q bcall"><div class="kind">${g.how === "hear" ? "Listen" : "The caller says"}</div>
       <div class="bsnd">${g.shown ? `<b>${esc(c.f.nameRom)}</b>` : `<button class="link" data-act="gm-show">Show the name</button>`}</div>
       ${g.how !== "read" && clipFor(c.f.say) ? `<div class="lsplay"><button class="lsbtn" data-act="gm-again"><span aria-hidden="true">▶</span> Again</button></div>` : ""}
-      ${g.hint !== null ? `<p class="fb bad">It's on your card, here. Tap it.</p>` : g.bad !== null ? `<p class="fb bad">Not that one.</p>` : ""}</div>
+      <p class="fb bad ${inv(g.hint !== null || g.bad !== null)}">${g.hint !== null ? "It's on your card, here. Tap it." : "Not that one."}</p></div>
     ${grid}<button class="btn wide bnone" data-act="gm-cell" data-v="none">Not on my card</button>`;
 }
 
@@ -214,7 +214,7 @@ function gmMenu(){
       <p class="count">Pairs style</p>${mini("gm-style", [["match", "Face up"], ["memory", "Memory"]], M.style)}
       <p class="count bhelp">${n} ${M.src === "letters" ? "letters" : "words"} to play with. Face up: tap a word, then its meaning. Memory: the cards start face down.</p></div>
     <div class="note bset"><h4>Bingo</h4>
-      <p class="count">Letters</p>${mini("gm-level", GM_LEVELS, M.level)}<p class="count bhelp">${esc(GM_LEVEL_HELP[M.level])}</p>
+      <p class="count">Letters</p>${mini("gm-level", GM_LEVELS, M.level)}<p class="count bhelp">${steady(GM_LEVELS.map(x => esc(GM_LEVEL_HELP[x[0]])), GM_LEVELS.findIndex(x => x[0] === M.level))}</p>
       <p class="count">Calls</p>${mini("gm-how", GM_HOW, M.how)}
       <p class="count bhelp">${gmCanHear() ? "“Hear only” is the hardest: you can still show the name if you need it." : "Letter recordings aren't on this device yet, so calls are read only."}</p></div>`;
 }
